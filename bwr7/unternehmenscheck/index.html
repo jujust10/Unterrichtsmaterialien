@@ -27,7 +27,7 @@ button.secondary{background:white;color:var(--ink);border-color:var(--line)}butt
 .task h2{margin:.35rem 0 .45rem}.stage{color:var(--muted);font-size:.92rem;font-weight:650}.reading{border:1px solid var(--line);background:white;border-radius:8px;margin:0 0 .85rem}
 summary{display:flex;align-items:center;gap:.65rem;padding:.5rem .85rem;font-weight:700;cursor:pointer}summary::before{content:"＋";font-weight:700}details[open]>summary::before{content:"−"}details .report{padding:.65rem .85rem}
 .report+.report{border-top:1px solid var(--line)}.report p{max-width:74ch}.report img{width:min(100%,365px);margin:.25rem 0 .7rem;border-radius:6px}
-.report h3,.report h4{margin:.55rem 0 .25rem}.report h4{font-size:1rem}
+.photo-link{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--accent);text-underline-offset:3px}.report h3,.report h4{margin:.55rem 0 .25rem}.report h4{font-size:1rem}
 .question-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.55rem;align-items:center;padding:.42rem 0;border-top:1px solid var(--line)}
 .question-row.bad select{border:2px solid var(--accent)}.question-row.good select{border:2px solid var(--ok)}
 .choice{display:flex;gap:.7rem;align-items:center;min-height:44px;padding:.3rem 0}.choice input{width:1.25rem;height:1.25rem;min-height:0;accent-color:var(--brand)}
@@ -51,42 +51,45 @@ const stations = [
     "id": "werk",
     "code": "WERK",
     "title": "In der Fertigung",
-    "detail": "Metallbau Wertach und Snack Attack",
+    "detail": "Baur-Metalltechnik und Indorama Ventures",
     "cards": [
       {
-        "title": "Metallbau Wertach",
-        "subtitle": "Ein Blick in die Werkstatt",
+        "title": "Baur-Metalltechnik GmbH",
+        "subtitle": "Schlosserei und Metallbau in der Gutenbergstraße",
+        "source": "https://www.stadt-bobingen.de/rathaus-service/aktuelles/wirtschaft-vor-ort-unternehmensbesuch-bei-baur-metalltechnik-gmbh",
+        "photo": "Stadt Bobingen · Foto vom Betriebsbesuch",
         "sections": [
           [
-            "Der Auftrag",
-            "Ein Kunde braucht ein Gehäuse für einen Snackautomaten. Der Automat soll in eine schmale Nische passen. Metallbaumeisterin Jana Bauer nimmt Maß, bespricht die Wünsche mit dem Kunden und fertigt eine Skizze an. In der Werkstatt entstehen solche Gehäuse einzeln oder in kleinen Stückzahlen."
+            "Aufträge nach Maß",
+            "Die Baur-Metalltechnik GmbH ist eine Schlosserei in Bobingen. Sie fertigt zum Beispiel Zäune, Geländer und andere Bauteile aus Metall und Glas. Für einen Auftrag kommt es darauf an, wo das Bauteil eingebaut wird und welche Maße es haben soll. Ein Geländer für eine Treppe braucht zum Beispiel eine andere Form als eine Begrenzung für eine Terrasse."
           ],
           [
-            "So wird gearbeitet",
-            "Zwei ausgebildete Metallbauer schneiden Bleche auf Maß, kanten sie ab und verschweißen die Teile. Eine Schere und eine Abkantmaschine helfen bei der Arbeit. Die Fachkräfte richten die Maschinen ein, führen die Bleche zu und prüfen jeden Arbeitsschritt. Danach passen sie die Tür ein und kontrollieren, ob das Gehäuse genau in die Nische passt."
+            "Arbeit in der Werkstatt",
+            "Stellt euch einen Auftrag für ein Geländer vor. Fachkräfte messen den Einbauort aus und planen das Geländer. In der Werkstatt schneiden und bearbeiten sie die Metallteile passend zum Auftrag. Werkzeuge und Maschinen helfen dabei. Vor dem Einbau prüfen sie, ob die Teile zusammenpassen. So entsteht ein Bauteil für einen bestimmten Kunden."
           ],
           [
-            "Das Team",
-            "Die Meisterin leitet den kleinen Betrieb und arbeitet bei größeren Aufträgen mit. Neben ihr arbeiten wenige ausgebildete Fachkräfte und eine Auszubildende in der Werkstatt. Die meisten Arbeiten finden gemeinsam tagsüber statt. Am Ende übergibt der Betrieb das selbst hergestellte Gehäuse an den Kunden."
+            "Team und Ausbildung",
+            "Die Stadt Bobingen beschrieb den Betrieb bei einem Besuch im Jahr 2026 als Team mit zehn Mitarbeitenden. Das Unternehmen bildet Metallbauer aus. In einem Handwerksbetrieb sind ausgebildete Fachkräfte wichtig, weil sie Werkzeuge und Maschinen passend zum Auftrag einsetzen und die Qualität ihrer Arbeit prüfen."
           ]
         ]
       },
       {
-        "title": "Snack Attack Max Knoppers e. K.",
-        "subtitle": "Ein Blick in die Automatenfertigung",
-        "image": true,
+        "title": "Indorama Ventures · Werk Bobingen",
+        "subtitle": "Herstellung von Polyesterfasern im Industriepark",
+        "source": "https://www.trevira.de/fileadmin/user_upload/Downloadcenter/Broschueren_Allgemein/Trevira_Standortflyer_Bobingen/Trevira_Standortflyer_Bobingen_D_2019.pdf#page=2",
+        "photo": "Standortbroschüre · Fotos aus dem Werk",
         "sections": [
           [
-            "Der Auftrag",
-            "In Essen fertigt Snack Attack viele Automaten desselben Modells. Für eine Serie kommen Stahlbleche, Displays, Zahlungsterminals und andere Teile in die Fertigung. Anders als beim einzelnen Gehäuse wiederholen sich die Arbeitsschritte bei jedem Automaten. Die Teile müssen deshalb nach einem festen Plan bereitliegen."
+            "Produktion am Standort",
+            "Das Unternehmen Indorama Ventures Fibers Germany stellt in Bobingen Polyesterfasern her. Diese kurzen Fasern heißen Stapelfasern. Andere Unternehmen nutzen sie zum Beispiel für Heimtextilien, technische Produkte oder Hygieneartikel. Das Werk stellt also ein Material her, das an anderen Orten weiterverarbeitet werden kann."
           ],
           [
-            "So wird gearbeitet",
-            "Programmgesteuerte Maschinen schneiden und formen die Bleche. Roboter können Bauteile an vorgesehenen Stellen verbinden. An der nächsten Station montieren Beschäftigte die Türen und setzen die Module ein. Zum Schluss läuft ein Test. Dabei prüfen sie, ob die Fächer richtig ausgeben und ob das Zahlungsterminal funktioniert."
+            "So entstehen die Fasern",
+            "In der Spinnerei pressen Anlagen flüssigen Kunststoff durch feine Öffnungen. Dabei entstehen Fäden, die abkühlen und gebündelt werden. Weitere Maschinen ziehen die Fäden auf die gewünschte Länge und schneiden sie bei Bedarf in kurze Fasern. Die fertigen Fasern lassen sich zu Ballen pressen und so zur Weiterverarbeitung transportieren."
           ],
           [
-            "Das Team",
-            "Max Knoppers ist der Inhaber. Für den laufenden Betrieb übernehmen mehrere Personen Leitungsaufgaben, etwa in der Fertigung und bei der Qualitätsprüfung. In der Halle arbeiten viele Menschen. Elektronik und Maschinenbetreuung übernehmen Fachkräfte. Für einfachere Montageschritte und das Verpacken werden weitere Beschäftigte eingearbeitet. Ein Teil des Teams beginnt morgens, der andere übernimmt später. Große Industriebetriebe können außerdem Werke in mehreren Ländern haben."
+            "Arbeit mit Produktionsanlagen",
+            "Die Herstellung besteht aus mehreren aufeinander abgestimmten Arbeitsschritten. Maschinen- und Anlagenführer bedienen und überwachen die Anlagen. Die Standortbroschüre beschreibt auch Schichtarbeit und eigene Labore für die Qualitätsprüfung. Vergleicht das mit dem Geländer aus der Schlosserei, das für einen einzelnen Auftrag gefertigt wird."
           ]
         ]
       }
@@ -102,16 +105,16 @@ const stations = [
         ],
         "rows": [
           [
-            "Metallbau Wertach",
+            "Baur-Metalltechnik",
             "Handwerksunternehmen"
           ],
           [
-            "Snack Attack",
+            "Indorama Ventures · Werk Bobingen",
             "Industrieunternehmen"
           ]
         ],
-        "hint": "Vergleicht die Anfertigung nach Maß mit der wiederholten, automatisierten Serienfertigung.",
-        "why": "Beide stellen Sachgüter her. Metallbau Wertach arbeitet überwiegend handwerklich, Snack Attack fertigt in Serie."
+        "hint": "Vergleicht die Arbeit nach Kundenmaß mit der Faserherstellung an Produktionsanlagen.",
+        "why": "Beide stellen Sachgüter her. Baur fertigt Bauteile nach Maß. Indorama stellt Fasern mithilfe aufeinander abgestimmter Anlagen her."
       },
       {
         "type": "select",
@@ -167,17 +170,17 @@ const stations = [
             "Industrieunternehmen"
           ]
         ],
-        "hint": "Vergleicht Leitung, Herstellung, Personal und Betriebsgröße. Es geht um typische Merkmale.",
+        "hint": "Nutzt die beiden Berichte als Hinweise. Merkmale wie weltweite Standorte sind typische Anhaltspunkte.",
         "why": "Die Merkmale helfen beim Vergleichen. Die Tätigkeit und die Art der Herstellung geben gemeinsam den Ausschlag."
       },
       {
         "type": "reason",
-        "title": "Maschinen in der Werkstatt",
-        "prompt": "Begründet, warum Metallbau Wertach trotz Abkantmaschine ein Handwerksunternehmen ist.",
-        "starter": "Metallbau Wertach gehört zum Handwerk, weil …",
-        "model": "Die Fachkräfte fertigen einzelne Gehäuse nach Maß. Sie steuern und führen die Arbeit selbst aus. Die Maschinen helfen ihnen dabei.",
-        "criterion": "Nennt ihr die handwerkliche Herstellung und erklärt ihr die Rolle der Maschine?",
-        "hint": "Achtet darauf, wer die Arbeit ausführt und wie viele gleiche Gehäuse entstehen."
+        "title": "Maschinen in der Schlosserei",
+        "prompt": "Begründet, warum Baur-Metalltechnik bei der Fertigung eines Geländers trotz Maschineneinsatz dem Handwerk zugeordnet wird.",
+        "starter": "Die Herstellung des Geländers ist handwerklich, weil …",
+        "model": "Die Fachkräfte fertigen das Geländer passend für einen konkreten Auftrag. Sie setzen die Maschinen dabei als Hilfsmittel ein.",
+        "criterion": "Nennt ihr die Fertigung nach Kundenmaß und erklärt ihr, welche Rolle die Maschinen spielen?",
+        "hint": "Vergleicht, wie ein Geländer nach Kundenmaß und wie Polyesterfasern im Werk entstehen."
       }
     ],
     "summary": [
@@ -212,23 +215,25 @@ const stations = [
     "id": "handel",
     "code": "HANDEL",
     "title": "Vom Einkauf zum Weiterverkauf",
-    "detail": "Automatenhandel Lech",
+    "detail": "Radwelt Reim",
     "cards": [
       {
-        "title": "Automatenhandel Lech",
-        "subtitle": "Ein Blick ins Verkaufslager",
+        "title": "Radwelt Reim GmbH",
+        "subtitle": "Fahrradverkauf in der Königsbrunner Straße",
+        "source": "https://www.radweltreim.de/unser-laden/",
+        "photo": "Radwelt Reim · Fotogalerie des Verkaufsraums",
         "sections": [
           [
-            "Woher kommen die Automaten?",
-            "Am Montag fährt beim Automatenhandel Lech ein Lkw vor. Darauf stehen fertig montierte Snackautomaten. Der Betrieb hat die Geräte von einem Hersteller gekauft. Das Team zählt die gelieferten Automaten, prüft die Verpackung und stellt die Geräte ins Lager. Ein Vorführgerät kommt in den Verkaufsraum."
+            "Woher kommen die Räder?",
+            "Radwelt Reim verkauft in Bobingen Fahrräder und E-Bikes verschiedener Marken. Die Hersteller bauen die Räder. Der Fahrradhandel nimmt die fertigen Räder ins Sortiment auf und bietet sie im Laden an. Dort kann man verschiedene Modelle vergleichen und Probefahrten machen."
           ],
           [
-            "Wer kauft hier ein?",
-            "Ein Mitarbeiter einer Trampolinhalle sucht einen großen Snackautomaten für den Eingangsbereich. Er kauft das Gerät für seinen Betrieb. Später kommt eine Privatkundin. Sie entscheidet sich für ein kleines Modell und möchte es für den privaten Gebrauch im Hobbyraum aufstellen. Der Händler erklärt beiden, welche Größen und Funktionen zur Wahl stehen."
+            "Wer kann hier einkaufen?",
+            "Stellt euch vor, eine Familie kommt in den Laden und sucht ein Rad für den Schulweg. Sie kauft für ihren privaten Haushalt. Auch Unternehmen können das Angebot der Radwelt nutzen. Der Betrieb informiert Firmen beispielsweise darüber, wie sie für Beschäftigte Diensträder über Leasing anbieten können."
           ],
           [
-            "Womit verdient der Betrieb Geld?",
-            "Die Kunden zahlen für die fertigen Geräte. Automatenhandel Lech besitzt keine Fertigung für diese Automaten. Der Betrieb kauft die Ware ein, hält sie für Kunden bereit und verkauft sie weiter. Snack Attack verkauft zwar ebenfalls Automaten, baut aber seine eigenen Geräte in der Fertigung selbst."
+            "Verkauf und Herstellung",
+            "Beim Verkauf verdient der Laden Geld damit, eingekaufte Fahrräder an seine Kunden weiterzugeben. Die Radwelt bietet daneben auch Werkstattleistungen an. Für diese Station betrachten wir den Verkauf. Zum Vergleich: Unser Modellunternehmen Snack Attack stellt die Snackautomaten, die es verkauft, selbst her."
           ]
         ]
       }
@@ -245,20 +250,20 @@ const stations = [
         ],
         "rows": [
           [
-            "Automatenhandel Lech verkauft den Automaten an Kunden.",
+            "Radwelt Reim verkauft ein Fahrrad weiter.",
             "3 · Zuletzt"
           ],
           [
-            "Snack Attack stellt den Automaten her.",
+            "Ein Hersteller baut ein Fahrrad.",
             "1 · Zuerst"
           ],
           [
-            "Automatenhandel Lech kauft den fertigen Automaten.",
+            "Radwelt Reim kauft das fertige Fahrrad ein.",
             "2 · Danach"
           ]
         ],
-        "hint": "Die Ware ist bereits fertig, wenn der Händler sie einkauft.",
-        "why": "Herstellung beim Hersteller → Einkauf durch den Händler → Weiterverkauf."
+        "hint": "Das Fahrrad ist fertig, bevor der Händler es in sein Sortiment aufnimmt.",
+        "why": "Der Hersteller baut das Fahrrad, Radwelt Reim kauft es ein und verkauft es weiter."
       },
       {
         "type": "multi",
@@ -273,13 +278,13 @@ const stations = [
           0,
           2
         ],
-        "hint": "Achtet darauf, für wen die Trampolinhalle und die Privatkundin einkaufen.",
-        "why": "Die Trampolinhalle kauft für ihren Betrieb. Die Privatkundin kauft für ihren Haushalt."
+        "hint": "Achtet darauf, wer ein Fahrrad für den privaten Gebrauch sucht und wer Diensträder anbieten kann.",
+        "why": "Eine Familie gehört zu den privaten Haushalten. Radwelt Reim richtet sich mit dem Dienstrad-Angebot auch an Unternehmen."
       },
       {
         "type": "select",
         "title": "Den Händler einordnen",
-        "prompt": "Ordnet Automatenhandel Lech einer Untergruppe und einer Obergruppe zu.",
+        "prompt": "Ordnet den Fahrradverkauf bei Radwelt Reim einer Untergruppe und einer Obergruppe zu.",
         "options": null,
         "rows": [
           [
@@ -301,7 +306,7 @@ const stations = [
             ]
           ]
         ],
-        "hint": "Das Unternehmen kauft Geräte fertig ein und verkauft sie weiter.",
+        "hint": "Achtet darauf, was mit den eingekauften Fahrrädern geschieht.",
         "why": "In dieser Einteilung ist ein Handelsunternehmen eine Art von Dienstleistungsunternehmen."
       },
       {
@@ -309,9 +314,9 @@ const stations = [
         "title": "Eigene Produkte und Handelsware",
         "prompt": "Erklärt, warum Snack Attack trotz des Verkaufs eigener Automaten ein Fertigungsunternehmen ist.",
         "starter": "Snack Attack gehört zu den Fertigungsunternehmen, weil …",
-        "model": "Snack Attack baut seine Automaten selbst und verkauft anschließend die eigenen Erzeugnisse. Automatenhandel Lech kauft fertige Geräte ein und verkauft sie weiter.",
-        "criterion": "Erklärt ihr bei beiden Betrieben, woher die verkauften Geräte stammen?",
-        "hint": "Verfolgt den Automaten zurück bis zu seiner Herstellung."
+        "model": "Snack Attack fertigt die eigenen Automaten und verkauft sie anschließend. Radwelt Reim kauft fertige Fahrräder ein und verkauft sie weiter.",
+        "criterion": "Unterscheidet ihr eigene Herstellung und Weiterverkauf eingekaufter Ware?",
+        "hint": "Verfolgt den Automaten und das Fahrrad zurück bis zu ihrer Herstellung."
       }
     ],
     "summary": [
@@ -325,31 +330,33 @@ const stations = [
       ]
     ],
     "extra": [
-      "Ein Händler zeigt Kunden im Laden, wie der Automat funktioniert. Gehört er dadurch zur Fertigung?",
-      "Die Vorführung begleitet den Verkauf fertiger Geräte. Die Haupttätigkeit ist weiterhin Handel."
+      "Radwelt Reim repariert auch Fahrräder. Ordnet Fahrradverkauf und Reparatur getrennt ein.",
+      "Der Weiterverkauf fertiger Fahrräder ist Handel. Eine Reparatur ist eine sonstige Dienstleistung."
     ]
   },
   {
     "id": "service",
-    "code": "KLETTERN",
+    "code": "SERVICE",
     "title": "Eine Leistung für Kunden",
-    "detail": "Kletterhalle Lechwand",
+    "detail": "Momo Bike",
     "cards": [
       {
-        "title": "Kletterhalle Lechwand",
-        "subtitle": "Ein Blick in den Einsteigerkurs",
+        "title": "Momo Bike",
+        "subtitle": "Fahrradservice in der Hochstraße",
+        "source": "https://www.momo-bike.de/galerie",
+        "photo": "Momo Bike · Originalgalerie aus Bobingen",
         "sections": [
           [
-            "Der Kurs",
-            "Eine Gruppe von Jugendlichen meldet sich für einen Einsteigerkurs an. Beim Start erklärt der Trainer den Umgang mit Gurt und Seil. Die Teilnehmer üben zu zweit, wie sie sich vor dem Klettern gegenseitig überprüfen. Anschließend beobachtet der Trainer die Gruppe, greift bei Unsicherheiten ein und gibt Rückmeldung."
+            "Ein Fall für die Werkstatt",
+            "Das Bobinger Fahrradgeschäft Momo Bike verkauft Räder und bietet auch Reparaturen an. Stellt euch diesen Werkstattauftrag vor: Bei einem Fahrrad hakt die Schaltung. Eine Kundin bringt das Fahrrad zur Werkstatt. Dort prüft eine Fachkraft die Schaltung, sucht die Ursache und stellt die Schaltung wieder richtig ein."
           ],
           [
-            "Wofür die Gruppe bezahlt",
-            "Im Preis sind die Anleitung und die Betreuung während des Kurses enthalten. Gurte und Seile stehen für die Stunde bereit und bleiben danach in der Halle. Die Gruppe nimmt keine neue Ware mit. Sie hat für eine Leistung bezahlt. Bei der betrachteten Tätigkeit steht die Betreuung beim Klettern im Mittelpunkt."
+            "Wofür die Kundin bezahlt",
+            "Die Kundin nimmt nach dem Termin ihr eigenes Fahrrad wieder mit. Es funktioniert nun besser, weil jemand den Defekt behoben hat. Sie bezahlt in diesem Fall für die Reparatur. In dieser Station betrachtet ihr die Arbeit der Werkstatt. Wenn dort ein fertig eingekauftes Fahrrad verkauft wird, ist das eine andere Tätigkeit."
           ],
           [
-            "Sechs Arten von Service",
-            "Beratung hilft bei einer Entscheidung. Eine Versicherung bietet vereinbarten Schutz vor finanziellen Folgen eines Schadens. Eine Reparatur behebt einen Defekt. Betreuung begleitet und unterstützt Menschen bei einer Tätigkeit. Pflege umfasst etwa Hilfe im Alltag und bei der Körperpflege. Wartung erhält durch regelmäßige Kontrollen und Pflege die Funktion eines Geräts."
+            "Weitere Arten von Service",
+            "Beratung hilft bei einer Entscheidung. Eine Versicherung bietet vereinbarten Schutz vor finanziellen Folgen eines Schadens. Eine Reparatur behebt einen Defekt. Betreuung begleitet und unterstützt Menschen. Pflege umfasst zum Beispiel Hilfe bei der Körperpflege. Wartung erhält durch regelmäßige Kontrollen und Pflege die Funktion eines Geräts."
           ]
         ]
       }
@@ -357,8 +364,8 @@ const stations = [
     "tasks": [
       {
         "type": "select",
-        "title": "Den Kletterkurs einordnen",
-        "prompt": "Ordnet die beschriebene Leistung der Kletterhalle ein.",
+        "title": "Den Reparaturauftrag einordnen",
+        "prompt": "Ordnet die beschriebene Reparatur bei Momo Bike ein.",
         "options": null,
         "rows": [
           [
@@ -380,8 +387,8 @@ const stations = [
             ]
           ]
         ],
-        "hint": "Die Gruppe zahlt für Anleitung und Betreuung.",
-        "why": "Beim Kletterkurs steht eine Leistung für Kunden im Mittelpunkt. Der Kurs ist eine sonstige Dienstleistung."
+        "hint": "Die Kundin nimmt ihr eigenes Fahrrad wieder mit. Überlegt, wofür sie bezahlt.",
+        "why": "Der Betrieb behebt einen Defekt an einem vorhandenen Fahrrad. Die Reparatur ist eine sonstige Dienstleistung."
       },
       {
         "type": "select",
@@ -409,7 +416,7 @@ const stations = [
             "Versicherung"
           ],
           [
-            "Ein Trainer begleitet Jugendliche beim Klettern.",
+            "Ein Hort begleitet Kinder am Nachmittag.",
             "Betreuung"
           ],
           [
@@ -417,7 +424,7 @@ const stations = [
             "Pflege"
           ],
           [
-            "Eine Fachkraft kontrolliert und schmiert regelmäßig eine Seilwinde.",
+            "Eine Fachkraft prüft und reinigt regelmäßig eine Heizungsanlage.",
             "Wartung"
           ]
         ],
@@ -444,15 +451,14 @@ const stations = [
       ]
     ],
     "extra": [
-      "Die Kletterhalle verkauft auch Trinkflaschen. Ordnet den Kurs und den Flaschenverkauf getrennt ein.",
-      "Der Kurs ist eine sonstige Dienstleistung. Der Verkauf fertig eingekaufter Trinkflaschen ist Handel."
+      "Ein Kunde lässt sein Fahrrad warten, bevor etwas kaputtgeht. Ein anderer bringt ein Rad mit defekter Bremse. Ordnet die Aufträge ein.",
+      "Vorsorgliches Prüfen und Pflegen ist Wartung. Das Beheben der defekten Bremse ist Reparatur."
     ]
   }
 ];
-const factoryImage = "data:image/jpeg;base64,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";
 
 const main = document.querySelector('#main');
-const storageKey = 'bwr7.unternehmenscheck.25.v1';
+const storageKey = 'bwr7.unternehmenscheck.25.bobingen';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 })[char]);
@@ -490,7 +496,7 @@ const heading = s => '<div class="topline back"><span class="stage">Station ' +
 function reports(s) {
   return s.cards.map(card => '<article class="report"><p class="quiet compact">' +
     escape(card.subtitle) + '</p><h3>' + escape(card.title) + '</h3>' +
-    (card.image ? '<img src="' + factoryImage + '" alt="Fertigungshalle für Snackautomaten">' : '') +
+    '<a class="photo-link" href="' + escape(card.source) + '" target="_blank" rel="noopener noreferrer">' + escape(card.photo) + '</a>' +
     card.sections.map(([title,body]) => '<h4>' + escape(title) + '</h4><p>' + escape(body) + '</p>').join('') +
     '</article>').join('');
 }
@@ -502,7 +508,7 @@ function notes(s) {
 }
 function home() {
   const done = stations.filter(s => progress[s.id].completed).length;
-  return '<div class="main-title"><h1>Unternehmenscheck</h1><p class="lead">Lest die Stationskarte, gebt den Code ein und löst die Aufgaben. Ihr könnt an jeder Station starten.</p></div>' +
+  return '<div class="main-title"><h1>Unternehmen in Bobingen</h1><p class="lead">Lest die Stationskarte, gebt den Code ein und löst die Aufgaben. Ihr könnt an jeder Station starten.</p></div>' +
     '<p class="stage">' + done + ' von 3 Stationen abgeschlossen</p><div class="station-list">' +
     stations.map((s,i) => {
       const p = progress[s.id];
