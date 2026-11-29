@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wirtschaftsbereiche | Der Weg der Tanne</title>
+<style>
+:root{font:17px/1.55 system-ui,sans-serif;color:#152d45;background:#f5f8fa;--green:#247750;--orange:#a45b13;--violet:#5d48ae}
+*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #d6e0e7}nav,main{max-width:1050px;margin:auto;padding:1rem 1.25rem}nav{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}nav strong{margin-right:auto}button{font:inherit;cursor:pointer;border:1px solid #c1ced8;background:white;color:#152d45;border-radius:.65rem;padding:.55rem .8rem;text-align:left}button:hover{border-color:#152d45}button:focus-visible,select:focus-visible{outline:3px solid #005ec4;outline-offset:3px}button:disabled{cursor:default;opacity:.47}.primary{background:#152d45;color:white;border-color:#152d45}h1,h2,p{margin:0 0 .9rem}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08}h2{font-size:1.35rem;line-height:1.25}.lead{max-width:44rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}.tile,.panel{background:#fff;border:1px solid #d6e0e7;border-radius:1rem;padding:1.15rem}.tile{border-top:6px solid var(--accent)}.tile .symbol{font-size:2.9rem;line-height:1.15;margin-bottom:.4rem}.tile .symbol img{display:block;width:3.2rem;height:3.2rem;object-fit:contain;object-position:left center}.tile h2,.label{color:var(--accent)}.label{font-weight:700}.tile button{margin-top:.45rem}.count{font-size:.9rem;color:#445b70}.panel{max-width:47rem;margin:1rem 0}.actions{display:flex;gap:.55rem;flex-wrap:wrap;margin:.9rem 0}.answer{display:block;width:100%;margin:.5rem 0}.answer[aria-pressed=true]{border:2px solid #152d45;background:#eaf2fb}.feedback{padding:.8rem 1rem;border-left:4px solid #8a5108;background:#fff1da}.correct{border-color:#247750;background:#e7f4ec}.field{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:center;margin:.55rem 0}select{font:inherit;width:100%;padding:.4rem}.meta{margin-top:1.4rem;font-size:.9rem;color:#445b70}details{margin-top:1rem}summary{cursor:pointer}@media(max-width:740px){.grid{grid-template-columns:1fr}.field{grid-template-columns:1fr}}
+</style>
+</head>
+<body><header><nav><strong>BwR 7 · Wirtschaftsbereiche</strong><button data-action="home">Übersicht</button><button data-action="results">Meine Ergebnisse</button></nav></header><main id="main" tabindex="-1"></main>
+<script>
+'use strict';
+const options=['Primärer Sektor','Sekundärer Sektor','Tertiärer Sektor'];
+const colors=['#247750','#a45b13','#5d48ae'];
+const item=(title,text,choices,answer,hint,why)=>({title,text,choices,answer,hint,why});
+const sector=(text,answer,hint,why)=>item('Tätigkeit zuordnen',text,options,answer,hint,why);
+const match=(title,text,pairs,hint,why)=>({title,text,pairs,hint,why});
+const areas=[
+ {title:options[0],short:'Urproduktion',symbol:'🌲',intro:'Auf der Anbaufläche',text:'Die Tanne aus dem Film wächst auf einer Anbaufläche für Weihnachtsbäume. Der Anbauer pflegt die Bäume. Ist eine Tanne groß genug, fällt er sie und verlädt sie mit einem Helfer auf den Laster. Indem der Anbauer die Tanne erntet, gewinnt er ein Naturerzeugnis. Das ist Urproduktion und gehört zum primären Sektor. Der Laster bringt diesen Baum zur nächsten Station.',qs:[
+ item('Tätigkeit erkennen','Der Anbauer fällt die Tanne. Was ist der Kern seiner Arbeit?',['Er verkauft den fertigen Baum.','Er gewinnt ein Naturerzeugnis.','Er bereitet den Stamm im Sägewerk vor.'],1,'Achte darauf, wo der Baum vor dem Fällen stand.','Die Tanne ist auf der Anbaufläche gewachsen. Mit der Ernte gewinnt der Anbauer ein Naturerzeugnis.'),
+ {...item('Zwei Tätigkeiten auswählen','Welche zwei Tätigkeiten gehören zur Urproduktion?',['Junge Tannen auf der Anbaufläche pflanzen','Den Stamm im Sägewerk passend kürzen','Eine gewachsene Tanne ernten','Den Baum am Markt verkaufen'],[0,2],'Suche Arbeiten, mit denen der Anbauer die Tanne gewinnt.','Pflanzen und Ernten gehören zur Urproduktion.'),multi:true},
+ match('Die Arbeit auf der Anbaufläche','Ordne jeder Tätigkeit ihre Beschreibung zu.',[['Pflanzen','Junge Tannen in den Boden setzen'],['Pflegen','Das Wachstum der Bäume unterstützen'],['Ernten','Eine gewachsene Tanne fällen']],'Verfolge den Baum von der jungen Pflanze bis zur Ernte.','Der Baum wird gepflanzt und gepflegt. Ist er groß genug, wird er geerntet.'),
+ item('Eine Entscheidung begründen','Der Anbauer benutzt zum Fällen eine Säge. Welche Begründung passt?',['Primär, weil er die Tanne aus der Natur gewinnt.','Sekundär, weil er eine Säge benutzt.','Tertiär, weil der Baum später verkauft wird.'],0,'Beurteile den Zweck der Arbeit.','Das Fällen dient hier zur Ernte. Die Säge ist das Werkzeug dafür.')]},
+ {title:options[1],short:'Verarbeitung',symbol:'🪚',intro:'Im Sägewerk',text:'Der Laster bringt die gefällte Tanne zum Sägewerk. Dort übernimmt sie ein anderer Mitarbeiter. Er kürzt den Stamm passend, damit der Baum später gut aufgestellt werden kann. Anschließend zieht er ein Netz über die Tanne. Entscheidend ist der Zuschnitt: Der Mitarbeiter bearbeitet ein bereits geerntetes Naturerzeugnis. Das gehört zum sekundären Sektor. Danach übergibt er den Baum dem Händler.',qs:[
+ item('Tätigkeit erkennen','Welche Tätigkeit zeigt im Film die Verarbeitung besonders deutlich?',['Die Tanne auf der Anbaufläche fällen','Den Stamm des gefällten Baums passend zuschneiden','Den fertigen Baum am Stand bezahlen'],1,'Suche die Tätigkeit, bei der ein vorhandenes Naturerzeugnis bearbeitet wird.','Im Sägewerk wird der Stamm einer bereits geernteten Tanne bearbeitet.'),
+ {...item('Zwei Merkmale auswählen','Welche zwei Aussagen passen zum Zuschnitt im Sägewerk?',['Der Mitarbeiter gewinnt die Tanne erst aus der Natur.','Er bearbeitet den Stamm eines bereits gefällten Baums.','Er bereitet die Tanne für ihre spätere Nutzung vor.','Er verkauft die Tanne an die Familie.'],[1,2],'Beachte, in welchem Zustand die Tanne ankommt und was sich verändert.','Der schon geerntete Baum wird bearbeitet, damit er später gut aufgestellt werden kann.'),multi:true},
+ match('Vom Laster zur Übergabe','Ordne die Beschreibung dem Schritt im Sägewerk zu.',[['Vor dem Zuschnitt','Die geerntete Tanne kommt an'],['Beim Zuschnitt','Der Stamm wird passend gekürzt'],['Nach dem Zuschnitt','Der Händler übernimmt den Baum']],'Verfolge den Baum vom Laster bis zur Übergabe.','Das Sägewerk bekommt die geerntete Tanne, schneidet sie zu und übergibt sie dem Händler.'),
+ item('Eine Entscheidung begründen','Der Mitarbeiter im Sägewerk benutzt eine Säge. Weshalb gehört seine Arbeit zum sekundären Sektor?',['Er gewinnt einen Baum aus der Natur.','Er verkauft den Baum am Markt.','Er bearbeitet eine bereits geerntete Tanne.'],2,'Vergleiche den Zweck des Sägens an den beiden Stationen.','Beim Fällen wird die Tanne geerntet. Beim Zuschnitt wird der schon geerntete Baum passend bearbeitet.')]},
+ {title:options[2],short:'Handel und Dienstleistungen',symbol:'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIcAAAByCAYAAAB5uMKgAAADUElEQVR4nO2dvW7UQBRGZ6x9Fh6EjiJFCooVEkKioCXFFjwBxRbQUqyEkFCKFClS0PEgeRlHIG1EHF+z47Vn7s857SrenfHZb+61PZuclNH3fZ+CkXPOSSFqPlREKbRL0vzDIIVeSbqWb44YuuelqRygm6zt2/H65ZcUjZvfVyqXF1XJEVEMzePutKSG1gmqxdj4W9ceqpIDdIEcIIIcILJJRtjdXiQP7C/vkhXUy+FFiuF4LEjCsgI25fCWGtbGploOaAtygAhygAhygAhygN3rHP/jzedd0sjPT/tkHZIDRJADRJAD/NYcHtZ2rZAcIIIcYFMOC7e1PY9NtRzQlo2Vb5iFW9xeEsOMHBYn1QssKyCCHCCCHCCCHKBLjrHd49JO8yjcjIy/9S771d689SbgCOSV5WFZgbpykBp1WHueSQ6oJwepUZc157va5fPD/r7WW7nl/e6F3eSQLEaMZZDmca30oOaAdnKQGnbTYzE5KET9sWpykBq202MROUgNn1CQGuVQIT02GtrX7Yey/v36233oY4VJjtJJm/qbCMeqmR5nycFFL980Tw44jzXTY3E5aF/9MFsO2lf/6cGyAsvKQSEaIz2aJ8ecfl76mwjHqknx08ukhs0HguY8qd48OUAvi8hB+6qHJc9FkRy0r3aZc+7OTg5SQx9LnZOT5SA17FN6DlX8so/WW+NbpceqRde6fdV6a3yr9Fg1L4rRysJ8ObjoZZdz04PkgGXloH2NkR6TctC+xoZlJQCHmenRtS5Etd4av1Z6rJqIt3HpUvxRejt/NDkQA0Q5wCeltcfJctC+xuOZHLSvvjkUpMezQgQ54pIHhemT5ECM2PSD9KAgBZFHOUgNGHrwVw7EgH85+jD5mODbV7dTL4MDfvy6FF/LUmogRhwkQUYLUsSIhXS+6VZABDlABDlABDlABDlABDlABDlA90bqU/j6/SJ54uO7u6QdE8nhTQwrY1Ivh4VJ9Do29XJAO5ADRJAD7Mphoar3Ojb1cliYRK9jMnOdw8JkesNEckAbkANEkANEkANEkAPK5JjaywCBtiZIP/mDIDGQznM+isF2SBjyx41u7v//Ar8cfXisORAEhh48KUgRJDZ5sIIU/w4pJHdIofAA62CzCpQgVLoAAAAASUVORK5CYII=" alt="">',intro:'Am Verkaufsstand',text:'Der Händler übernimmt die vorbereitete Tanne und bietet sie am Weihnachtsbaumstand an. Die Familie bezahlt. Anschließend übergibt der Händler ihr den Baum. Er verkauft eine fertige Ware. Das ist Handel und gehört zum tertiären Sektor. Auch Dienstleistungen zählen dazu. Würde ein eigener Lieferdienst den gekauften Baum zur Familie bringen, wäre das eine Transportdienstleistung.',qs:[
+ item('Tätigkeit erkennen','Was macht der Händler mit der vorbereiteten Tanne?',['Er verkauft den fertigen Baum.','Er pflanzt die Tanne auf der Anbaufläche.','Er kürzt den Stamm im Sägewerk.'],0,'Achte darauf, was am Stand nach dem Bezahlen passiert.','Der Händler verkauft die vorbereitete Tanne an die Familie. Das ist Handel.'),
+ {...item('Zwei Tätigkeiten auswählen','Welche zwei Tätigkeiten gehören zum tertiären Sektor?',['Die Tanne auf der Anbaufläche fällen','Die fertige Tanne am Stand verkaufen','Den Stamm passend kürzen','Den gekauften Baum als Lieferdienst zur Familie bringen'],[1,3],'Suche eine Handelstätigkeit und eine Dienstleistung.','Verkaufen ist Handel. Der eigene Lieferdienst erbringt eine Transportdienstleistung.'),multi:true},
+ match('Am Weihnachtsbaumstand','Ordne den Personen ihre Beiträge zu.',[['Händler','Den Baum anbieten und verkaufen'],['Familie','Den Baum aussuchen und bezahlen'],['Lieferdienst','Den Baum auf Wunsch nach Hause bringen']],'Unterscheide Verkauf, Kauf und Transport.','Der Händler verkauft, die Familie kauft und ein Lieferdienst befördert den Baum bei Bedarf.'),
+ item('Eine Entscheidung begründen','Der Händler nimmt Geld entgegen und übergibt den Baum. Welche Begründung passt?',['Sekundär, weil der Baum schon zugeschnitten wurde.','Tertiär, weil der Händler fertige Ware verkauft.','Primär, weil der Baum ursprünglich aus der Natur kommt.'],1,'Beurteile die Tätigkeit des Händlers am Stand.','Die Tätigkeit am Stand ist der Verkauf. Er gehört zum Handel.')]},
+ {title:'Sektorenrunde',short:'Acht gemischte Fälle',qs:[
+ sector('Ein Anbauer fällt eine Tanne auf seiner Anbaufläche.',0,'Der Baum wird geerntet.','Der Anbauer gewinnt ein Naturerzeugnis.'),
+ sector('Im Sägewerk wird der Stamm einer gefällten Tanne gekürzt.',1,'Der Stamm wird gezielt verändert.','Der geerntete Baum wird bearbeitet.'),
+ sector('Eine Händlerin verkauft die fertige Tanne am Weihnachtsmarkt.',2,'Der Baum steht bereits zum Verkauf bereit.','Das ist der Verkauf fertiger Ware.'),
+ sector('Eine Werkstatt schneidet aus dem Holz einer geernteten Tanne Bretter.',1,'Achte darauf, was aus dem Holz entsteht.','Das Holz wird zu Brettern verarbeitet.'),
+ sector('Ein eigener Lieferdienst bringt den gekauften Weihnachtsbaum zur Familie.',2,'Die Firma wird für die Beförderung bezahlt.','Die Beförderung ist eine Dienstleistung.'),
+ sector('Ein Betrieb zieht Tannen auf und erntet sie als Weihnachtsbäume.',0,'Die Bäume wachsen auf der Anbaufläche.','Der Betrieb gewinnt Naturerzeugnisse.'),
+ sector('Ein Betrieb bohrt in den Stamm des gefällten Baums ein Loch für den Ständer.',1,'Der Betrieb verändert den Stamm.','Das Bearbeiten des Stamms zählt zur Verarbeitung.'),
+ sector('Ein Geschäft berät die Familie bei der Auswahl und kassiert den Baum.',2,'Beurteile die Arbeit am Verkaufsstand.','Beratung und Verkauf gehören hier zum Handel.')]},
+ {title:'Zusatz',short:'Drei Denkaufgaben',qs:[
+ match('Eine Kette verfolgen','Ordne die drei Filmstationen den Sektoren zu.',[['Die Tanne auf der Anbaufläche ernten',options[0]],['Den Stamm im Sägewerk zuschneiden',options[1]],['Die Tanne am Marktstand verkaufen',options[2]]],'Beurteile jede Tätigkeit für sich.','Ernten gehört zur Urproduktion, Zuschneiden zur Verarbeitung und Verkaufen zum Handel.'),
+ item('Ein Betrieb, zwei Tätigkeiten','Ein Betrieb erntet Tannen und verkauft am Wochenende Weihnachtsbäume. Welche Einordnung passt?',['Beides ist primär.','Ernten ist primär und Verkaufen ist tertiär.','Beides ist tertiär.'],1,'Unterscheide die Ernte vom Verkauf.','Bei der Ernte gewinnt der Betrieb ein Naturerzeugnis. Beim Verkauf betreibt er Handel.'),
+ item('Gleiches Werkzeug, andere Tätigkeit','Sowohl der Anbauer als auch der Sägewerksmitarbeiter sägen. Welche Aussage trifft zu?',['Beide Tätigkeiten sind sekundär.','Fällen ist tertiär und Zuschneiden ist primär.','Fällen zur Ernte ist primär und späteres Zuschneiden ist sekundär.'],2,'Vergleiche den Zweck des Sägens an beiden Orten.','Der Anbauer erntet die Tanne. Der Sägewerksmitarbeiter bearbeitet den Stamm für die spätere Nutzung.')]},
+];
+const main=document.querySelector('main');
+const answers=areas.map(a=>a.qs.map(()=>({pick:[],correct:false,tried:false})));
+let place={view:'home',area:0,index:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const status=(i)=>answers[i].filter(a=>a.correct).length;
+const sum=()=>[0,1,2].reduce((n,i)=>n+status(i),0);
+function navigate(view,area=0,index=0){place={view,area,index};render();main.focus();}
+function questions(){const {area,index}=place;return [areas[area].qs[index],answers[area][index]];}
+function render(){
+ const {view,area,index}=place;
+ if(view==='home'){
+  main.innerHTML='<h1>Die drei Wirtschaftsbereiche</h1><p class="lead">Verfolgt die Tanne aus dem Einstiegsfilm durch drei Wirtschaftsbereiche. Beginnt gemeinsam mit dem primären Sektor. Bearbeitet danach den sekundären und tertiären Sektor. Lest jeweils den kurzen Infotext und löst die vier Aufgaben.</p><div class="grid">'+areas.slice(0,3).map((s,i)=>'<article class="tile" style="--accent:'+colors[i]+'"><div class="symbol" aria-hidden="true">'+s.symbol+'</div><h2>'+s.title+'</h2><div>'+s.short+'</div><div class="count">'+status(i)+' von 4 Aufgaben gelöst</div><button class="primary" data-action="enter" data-area="'+i+'">'+(i===0?'Gemeinsam starten':'Bereich entdecken')+'</button></article>').join('')+'</div><section class="panel"><h2>Nach der Erarbeitung</h2><p>Wartet nach den drei Bereichen auf die gemeinsame Besprechung.</p><div class="actions"><button data-action="enter" data-area="3">Sektorenrunde · 8 Fälle</button><button data-action="enter" data-area="4">Zusatz · 3 Denkaufgaben</button></div></section><p class="meta">Ohne Anmeldung. Antworten werden nur während der geöffneten Spielrunde auf diesem Gerät gehalten.</p>';
+  return;
+ }
+ if(view==='results'){
+  main.innerHTML='<h1>Meine Ergebnisse</h1><div class="panel"><p><strong>'+sum()+' von 12 Aufgaben</strong> in den drei Sektoren gelöst.</p>'+areas.map((s,i)=>'<p>'+s.title+' · '+status(i)+' von '+s.qs.length+'</p>').join('')+'<button data-action="home" class="primary">Zur Übersicht</button></div>';return;
+ }
+ const a=areas[area],accent=colors[area]||'#152d45';
+ if(view==='intro'){
+  main.innerHTML='<p class="label" style="--accent:'+accent+'">'+a.title+' · '+a.short+'</p><h1>'+a.intro+'</h1><div class="panel"><p>'+a.text+'</p><button class="primary" data-action="first">Zu den vier Aufgaben</button></div>';return;
+ }
+ const [q,state]=questions();
+ const selectors=q.pairs?[...new Set(q.pairs.map(pair=>pair[1]))].sort((a,b)=>a.localeCompare(b,'de')):[];
+ main.innerHTML='<p class="label" style="--accent:'+accent+'">'+a.title+' · Aufgabe '+(index+1)+' von '+a.qs.length+'</p><h1>'+q.title+'</h1><section class="panel"><p>'+esc(q.text)+'</p>'+
+ (q.pairs?q.pairs.map(([key],i)=>'<label class="field"><span>'+esc(key)+'</span><select data-pair="'+i+'"'+(state.correct?' disabled':'')+'><option value="">Auswählen</option>'+selectors.map(v=>'<option'+(state.pick[i]===v?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>').join(''):
+ q.choices.map((c,i)=>'<button class="answer" data-action="pick" data-index="'+i+'" aria-pressed="'+state.pick.includes(i)+'"'+(state.correct?' disabled':'')+'>'+esc(c)+'</button>').join(''))+
+ '<div class="actions"><button class="primary" data-action="check"'+(state.correct?' disabled':'')+'>Antwort prüfen</button></div><div role="status">'+(state.tried?'<p class="feedback '+(state.correct?'correct':'')+'"><strong>'+(state.correct?'Richtig.':'Tipp')+'</strong> '+esc(state.correct?q.why:q.hint)+'</p>':'')+'</div><div class="actions"><button data-action="back">Zurück</button><button class="primary" data-action="next"'+(state.correct?'':' disabled')+'>'+(index+1<a.qs.length?'Nächste Aufgabe':'Runde abschließen')+'</button></div>'+(a.text?'<details><summary>Infotext noch einmal lesen</summary><p>'+a.text+'</p></details>':'')+'</section>';
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-pair]')){const [,s]=questions();s.pick[Number(e.target.dataset.pair)]=e.target.value;}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');
+ if(!b)return;
+ const {area,index}=place;
+ switch(b.dataset.action){
+  case 'home':navigate('home');break;
+  case 'results':navigate('results');break;
+  case 'enter':{const i=Number(b.dataset.area);navigate(i<3?'intro':'question',i);break;}
+  case 'first':navigate('question',area);break;
+  case 'pick':{const [q,s]=questions(),i=Number(b.dataset.index);
+    if(q.multi)s.pick=s.pick.includes(i)?s.pick.filter(n=>n!==i):[...s.pick,i];else s.pick=[i];
+    s.tried=false;render();main.querySelector('[data-index="'+i+'"]').focus();break;}
+  case 'check':{const [q,s]=questions();s.tried=true;
+    s.correct=q.pairs?q.pairs.every((pair,i)=>pair[1]===s.pick[i]):
+     q.multi?q.answer.length===s.pick.length&&q.answer.every(i=>s.pick.includes(i)):s.pick[0]===q.answer;
+    render();main.focus();break;}
+  case 'back':navigate(index?'question':area<3?'intro':'home',area,Math.max(0,index-1));break;
+  case 'next':navigate(index+1<areas[area].qs.length?'question':'home',area,index+1);break;
+ }
+});
+render();
+</script>
+</body></html>
