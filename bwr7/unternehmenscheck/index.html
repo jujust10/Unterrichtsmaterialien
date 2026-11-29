@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1b1e">
+<title>Unternehmenscheck · BwR 7</title>
+<style>
+:root{color-scheme:light;--ink:#1b2430;--muted:#485465;--brand:#221f20;--accent:#a1212b;--line:#d9d4ce;--bg:#f8f5f1;--ok:#256344}
+*{box-sizing:border-box}body{min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:1.04rem/1.54 "Segoe UI",Arial,sans-serif}
+[hidden]{display:none!important}header{background:#fff;border-bottom:3px solid var(--brand)}
+header div{max-width:1080px;margin:auto;padding:.65rem 1.1rem;display:flex;align-items:center;gap:.8rem}
+header img{width:84px;height:55px;object-fit:contain;background:#0e0d0d;border-radius:5px}header strong{font-size:1.08rem;line-height:1.25}header span{display:block;color:var(--muted);font-size:.85rem}
+main{max-width:1080px;margin:auto;padding:1.2rem 1.1rem 2.2rem}main:focus{outline:none}
+h1,h2,h3{line-height:1.17;text-wrap:balance;margin-top:0}h1{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:.55rem}h2{font-size:1.48rem}h3{font-size:1.19rem;margin-bottom:.2rem}
+p,ul{margin:.35rem 0 .9rem}.quiet{color:var(--muted)}.compact{margin-bottom:0}.lead{max-width:65ch}.back{margin-bottom:.8rem}.hidden-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button,input,select,textarea,summary{min-height:44px}
+button{padding:.58rem .95rem;border:1px solid var(--brand);border-radius:7px;background:var(--brand);color:#fff;font-weight:650;cursor:pointer}
+button.secondary{background:white;color:var(--ink);border-color:var(--line)}button[disabled]{cursor:default;opacity:.46}
+:focus-visible{outline:3px solid #765329;outline-offset:3px}input,textarea,select{border:1px solid #7b8086;border-radius:5px;padding:.48rem .56rem;background:#fff;width:100%;max-width:100%;min-width:0}textarea{min-height:7rem;resize:vertical}
+.main-title{padding:.45rem 0 1.12rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.station-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.station{border:1px solid var(--line);border-top:4px solid var(--brand);background:#fff;padding:1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;border-radius:8px;min-width:0}
+.station .place{color:var(--accent);font-weight:720;font-size:.95rem}.station h2{margin:.2rem 0}.station button{margin-top:auto}
+.topline,.actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.topline{justify-content:space-between}
+.sub{margin-bottom:.45rem}.task{padding:1rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+.task h2{margin:.35rem 0 .45rem}.stage{color:var(--muted);font-size:.92rem;font-weight:650}.reading{border:1px solid var(--line);background:white;border-radius:8px;margin:0 0 .85rem}
+summary{display:flex;align-items:center;gap:.65rem;padding:.5rem .85rem;font-weight:700;cursor:pointer}summary::before{content:"＋";font-weight:700}details[open]>summary::before{content:"−"}details .report{padding:.65rem .85rem}
+.report+.report{border-top:1px solid var(--line)}.report p{max-width:74ch}.report img{width:min(100%,365px);margin:.25rem 0 .7rem;border-radius:6px}
+.report h3,.report h4{margin:.55rem 0 .25rem}.report h4{font-size:1rem}
+.question-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.55rem;align-items:center;padding:.42rem 0;border-top:1px solid var(--line)}
+.question-row.bad select{border:2px solid var(--accent)}.question-row.good select{border:2px solid var(--ok)}
+.choice{display:flex;gap:.7rem;align-items:center;min-height:44px;padding:.3rem 0}.choice input{width:1.25rem;height:1.25rem;min-height:0;accent-color:var(--brand)}
+fieldset{min-width:0;border:0;margin:0;padding:0}.result{padding:.75rem;border-left:4px solid var(--brand);background:var(--bg);margin:.65rem 0}.result.ok{border-color:var(--ok)}.result.warn{border-color:var(--accent)}
+.own-answer{white-space:pre-wrap;overflow-wrap:anywhere}.step-count{margin-bottom:.5rem}.step-count progress{width:min(180px,45vw);accent-color:var(--brand);vertical-align:middle;margin-left:.45rem}
+.unlock{max-width:70ch}.unlock input{max-width:270px;margin:.35rem 0 .5rem}.summary-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem}
+.summary-cols section{background:#fff;border-top:3px solid var(--brand);padding:.7rem .85rem}.summary-cols h3{margin:0 0 .5rem}
+summary:focus-visible{outline-offset:-4px}.extras{margin-top:.9rem}.skip{position:absolute;left:1rem;background:white;transform:translateY(-150%)}.skip:focus{transform:none}
+@media (max-width:715px){.station-list{grid-template-columns:1fr}.station{padding:.85rem}.task{padding:.8rem}}
+@media (max-width:540px){.question-row{grid-template-columns:1fr}.topline{align-items:flex-start}.back{margin-bottom:.45rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body><a class="skip" href="#main">Zum Inhalt</a>
+<header><div><img src="data:image/jpeg;base64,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" alt="Snack Attack"><strong>Unternehmenscheck<span>BwR 7 · Fertigungs- und Dienstleistungsunternehmen</span></strong></div></header>
+<main id="main" tabindex="-1"></main>
+<script>
+'use strict';
+const stations = [
+  {
+    "id": "werk",
+    "code": "WERK",
+    "title": "In der Fertigung",
+    "detail": "Metallbau Wertach und Snack Attack",
+    "cards": [
+      {
+        "title": "Metallbau Wertach",
+        "subtitle": "Ein Blick in die Werkstatt",
+        "sections": [
+          [
+            "Der Auftrag",
+            "Ein Kunde braucht ein Gehäuse für einen Snackautomaten. Der Automat soll in eine schmale Nische passen. Metallbaumeisterin Jana Bauer nimmt Maß, bespricht die Wünsche mit dem Kunden und fertigt eine Skizze an. In der Werkstatt entstehen solche Gehäuse einzeln oder in kleinen Stückzahlen."
+          ],
+          [
+            "So wird gearbeitet",
+            "Zwei ausgebildete Metallbauer schneiden Bleche auf Maß, kanten sie ab und verschweißen die Teile. Eine Schere und eine Abkantmaschine helfen bei der Arbeit. Die Fachkräfte richten die Maschinen ein, führen die Bleche zu und prüfen jeden Arbeitsschritt. Danach passen sie die Tür ein und kontrollieren, ob das Gehäuse genau in die Nische passt."
+          ],
+          [
+            "Das Team",
+            "Die Meisterin leitet den kleinen Betrieb und arbeitet bei größeren Aufträgen mit. Neben ihr arbeiten wenige ausgebildete Fachkräfte und eine Auszubildende in der Werkstatt. Die meisten Arbeiten finden gemeinsam tagsüber statt. Am Ende übergibt der Betrieb das selbst hergestellte Gehäuse an den Kunden."
+          ]
+        ]
+      },
+      {
+        "title": "Snack Attack Max Knoppers e. K.",
+        "subtitle": "Ein Blick in die Automatenfertigung",
+        "image": true,
+        "sections": [
+          [
+            "Der Auftrag",
+            "In Essen fertigt Snack Attack viele Automaten desselben Modells. Für eine Serie kommen Stahlbleche, Displays, Zahlungsterminals und andere Teile in die Fertigung. Anders als beim einzelnen Gehäuse wiederholen sich die Arbeitsschritte bei jedem Automaten. Die Teile müssen deshalb nach einem festen Plan bereitliegen."
+          ],
+          [
+            "So wird gearbeitet",
+            "Programmgesteuerte Maschinen schneiden und formen die Bleche. Roboter können Bauteile an vorgesehenen Stellen verbinden. An der nächsten Station montieren Beschäftigte die Türen und setzen die Module ein. Zum Schluss läuft ein Test. Dabei prüfen sie, ob die Fächer richtig ausgeben und ob das Zahlungsterminal funktioniert."
+          ],
+          [
+            "Das Team",
+            "Max Knoppers ist der Inhaber. Für den laufenden Betrieb übernehmen mehrere Personen Leitungsaufgaben, etwa in der Fertigung und bei der Qualitätsprüfung. In der Halle arbeiten viele Menschen. Elektronik und Maschinenbetreuung übernehmen Fachkräfte. Für einfachere Montageschritte und das Verpacken werden weitere Beschäftigte eingearbeitet. Ein Teil des Teams beginnt morgens, der andere übernimmt später. Große Industriebetriebe können außerdem Werke in mehreren Ländern haben."
+          ]
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "type": "select",
+        "title": "Beide Betriebe einordnen",
+        "prompt": "Ordnet die beiden Betriebe anhand der Berichte zu.",
+        "options": [
+          "Handwerksunternehmen",
+          "Industrieunternehmen"
+        ],
+        "rows": [
+          [
+            "Metallbau Wertach",
+            "Handwerksunternehmen"
+          ],
+          [
+            "Snack Attack",
+            "Industrieunternehmen"
+          ]
+        ],
+        "hint": "Vergleicht die Anfertigung nach Maß mit der wiederholten, automatisierten Serienfertigung.",
+        "why": "Beide stellen Sachgüter her. Metallbau Wertach arbeitet überwiegend handwerklich, Snack Attack fertigt in Serie."
+      },
+      {
+        "type": "select",
+        "title": "Typische Merkmale zuordnen",
+        "prompt": "Ordnet die Merkmale Handwerk oder Industrie zu.",
+        "options": [
+          "Handwerksunternehmen",
+          "Industrieunternehmen"
+        ],
+        "rows": [
+          [
+            "Bei großen Betrieben teils Standorte in mehreren Ländern",
+            "Industrieunternehmen"
+          ],
+          [
+            "Eher wenige Beschäftigte",
+            "Handwerksunternehmen"
+          ],
+          [
+            "Fachkräfte sowie an- und ungelernte Beschäftigte",
+            "Industrieunternehmen"
+          ],
+          [
+            "Häufig Arbeit in Schichten",
+            "Industrieunternehmen"
+          ],
+          [
+            "Häufig Leitung durch eine Meisterin oder einen Meister",
+            "Handwerksunternehmen"
+          ],
+          [
+            "Leitungsaufgaben oft auf mehrere Personen verteilt",
+            "Industrieunternehmen"
+          ],
+          [
+            "Meist kleine oder mittlere Betriebsgröße",
+            "Handwerksunternehmen"
+          ],
+          [
+            "Überwiegend ausgebildete Fachkräfte",
+            "Handwerksunternehmen"
+          ],
+          [
+            "Überwiegend handwerkliche Arbeit mit unterstützenden Maschinen",
+            "Handwerksunternehmen"
+          ],
+          [
+            "Viele Arbeitsschritte durch automatisierte Maschinen und Roboter",
+            "Industrieunternehmen"
+          ],
+          [
+            "Viele Beschäftigte",
+            "Industrieunternehmen"
+          ]
+        ],
+        "hint": "Vergleicht Leitung, Herstellung, Personal und Betriebsgröße. Es geht um typische Merkmale.",
+        "why": "Die Merkmale helfen beim Vergleichen. Die Tätigkeit und die Art der Herstellung geben gemeinsam den Ausschlag."
+      },
+      {
+        "type": "reason",
+        "title": "Maschinen in der Werkstatt",
+        "prompt": "Begründet, warum Metallbau Wertach trotz Abkantmaschine ein Handwerksunternehmen ist.",
+        "starter": "Metallbau Wertach gehört zum Handwerk, weil …",
+        "model": "Die Fachkräfte fertigen einzelne Gehäuse nach Maß. Sie steuern und führen die Arbeit selbst aus. Die Maschinen helfen ihnen dabei.",
+        "criterion": "Nennt ihr die handwerkliche Herstellung und erklärt ihr die Rolle der Maschine?",
+        "hint": "Achtet darauf, wer die Arbeit ausführt und wie viele gleiche Gehäuse entstehen."
+      }
+    ],
+    "summary": [
+      [
+        "Handwerk",
+        [
+          "Häufig Leitung durch eine Meisterin oder einen Meister",
+          "Überwiegend handwerkliche Arbeit mit unterstützenden Maschinen",
+          "Überwiegend ausgebildete Fachkräfte",
+          "Eher wenige Beschäftigte",
+          "Meist kleine oder mittlere Betriebsgröße"
+        ]
+      ],
+      [
+        "Industrie",
+        [
+          "Leitungsaufgaben oft auf mehrere Personen verteilt",
+          "Viele Arbeitsschritte durch automatisierte Maschinen und Roboter",
+          "Fachkräfte sowie an- und ungelernte Beschäftigte",
+          "Viele Beschäftigte",
+          "Häufig Arbeit in Schichten",
+          "Bei großen Betrieben teils Standorte in mehreren Ländern"
+        ]
+      ]
+    ],
+    "extra": [
+      "Eine Werkstatt stellt mehr Beschäftigte ein. Wird sie allein dadurch zur Industrie? Begründet.",
+      "Die Beschäftigtenzahl ist ein Anhaltspunkt. Entscheidend bleibt, wie dort gearbeitet und produziert wird."
+    ]
+  },
+  {
+    "id": "handel",
+    "code": "HANDEL",
+    "title": "Vom Einkauf zum Weiterverkauf",
+    "detail": "Automatenhandel Lech",
+    "cards": [
+      {
+        "title": "Automatenhandel Lech",
+        "subtitle": "Ein Blick ins Verkaufslager",
+        "sections": [
+          [
+            "Woher kommen die Automaten?",
+            "Am Montag fährt beim Automatenhandel Lech ein Lkw vor. Darauf stehen fertig montierte Snackautomaten. Der Betrieb hat die Geräte von einem Hersteller gekauft. Das Team zählt die gelieferten Automaten, prüft die Verpackung und stellt die Geräte ins Lager. Ein Vorführgerät kommt in den Verkaufsraum."
+          ],
+          [
+            "Wer kauft hier ein?",
+            "Ein Mitarbeiter einer Trampolinhalle sucht einen großen Snackautomaten für den Eingangsbereich. Er kauft das Gerät für seinen Betrieb. Später kommt eine Privatkundin. Sie entscheidet sich für ein kleines Modell und möchte es für den privaten Gebrauch im Hobbyraum aufstellen. Der Händler erklärt beiden, welche Größen und Funktionen zur Wahl stehen."
+          ],
+          [
+            "Womit verdient der Betrieb Geld?",
+            "Die Kunden zahlen für die fertigen Geräte. Automatenhandel Lech besitzt keine Fertigung für diese Automaten. Der Betrieb kauft die Ware ein, hält sie für Kunden bereit und verkauft sie weiter. Snack Attack verkauft zwar ebenfalls Automaten, baut aber seine eigenen Geräte in der Fertigung selbst."
+          ]
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "type": "select",
+        "title": "Den Warenweg darstellen",
+        "prompt": "Bringt die Schritte in ihre richtige Reihenfolge.",
+        "options": [
+          "1 · Zuerst",
+          "2 · Danach",
+          "3 · Zuletzt"
+        ],
+        "rows": [
+          [
+            "Automatenhandel Lech verkauft den Automaten an Kunden.",
+            "3 · Zuletzt"
+          ],
+          [
+            "Snack Attack stellt den Automaten her.",
+            "1 · Zuerst"
+          ],
+          [
+            "Automatenhandel Lech kauft den fertigen Automaten.",
+            "2 · Danach"
+          ]
+        ],
+        "hint": "Die Ware ist bereits fertig, wenn der Händler sie einkauft.",
+        "why": "Herstellung beim Hersteller → Einkauf durch den Händler → Weiterverkauf."
+      },
+      {
+        "type": "multi",
+        "title": "Kundengruppen erkennen",
+        "prompt": "Wählt die beiden Kundengruppen aus, die im Bericht vorkommen.",
+        "options": [
+          "Andere Unternehmen",
+          "Nur die eigenen Beschäftigten",
+          "Private Haushalte"
+        ],
+        "answer": [
+          0,
+          2
+        ],
+        "hint": "Achtet darauf, für wen die Trampolinhalle und die Privatkundin einkaufen.",
+        "why": "Die Trampolinhalle kauft für ihren Betrieb. Die Privatkundin kauft für ihren Haushalt."
+      },
+      {
+        "type": "select",
+        "title": "Den Händler einordnen",
+        "prompt": "Ordnet Automatenhandel Lech einer Untergruppe und einer Obergruppe zu.",
+        "options": null,
+        "rows": [
+          [
+            "Untergruppe",
+            "Handelsunternehmen",
+            [
+              "Handwerksunternehmen",
+              "Industrieunternehmen",
+              "Handelsunternehmen",
+              "Sonstige Dienstleistungsunternehmen"
+            ]
+          ],
+          [
+            "Obergruppe",
+            "Dienstleistungsunternehmen",
+            [
+              "Fertigungsunternehmen",
+              "Dienstleistungsunternehmen"
+            ]
+          ]
+        ],
+        "hint": "Das Unternehmen kauft Geräte fertig ein und verkauft sie weiter.",
+        "why": "In dieser Einteilung ist ein Handelsunternehmen eine Art von Dienstleistungsunternehmen."
+      },
+      {
+        "type": "reason",
+        "title": "Eigene Produkte und Handelsware",
+        "prompt": "Erklärt, warum Snack Attack trotz des Verkaufs eigener Automaten ein Fertigungsunternehmen ist.",
+        "starter": "Snack Attack gehört zu den Fertigungsunternehmen, weil …",
+        "model": "Snack Attack baut seine Automaten selbst und verkauft anschließend die eigenen Erzeugnisse. Automatenhandel Lech kauft fertige Geräte ein und verkauft sie weiter.",
+        "criterion": "Erklärt ihr bei beiden Betrieben, woher die verkauften Geräte stammen?",
+        "hint": "Verfolgt den Automaten zurück bis zu seiner Herstellung."
+      }
+    ],
+    "summary": [
+      [
+        "Handelsunternehmen",
+        [
+          "Kaufen fertige Waren ein und verkaufen sie weiter.",
+          "Kunden können private Haushalte oder andere Unternehmen sein.",
+          "Gehören in dieser Einteilung zu den Dienstleistungsunternehmen."
+        ]
+      ]
+    ],
+    "extra": [
+      "Ein Händler zeigt Kunden im Laden, wie der Automat funktioniert. Gehört er dadurch zur Fertigung?",
+      "Die Vorführung begleitet den Verkauf fertiger Geräte. Die Haupttätigkeit ist weiterhin Handel."
+    ]
+  },
+  {
+    "id": "service",
+    "code": "KLETTERN",
+    "title": "Eine Leistung für Kunden",
+    "detail": "Kletterhalle Lechwand",
+    "cards": [
+      {
+        "title": "Kletterhalle Lechwand",
+        "subtitle": "Ein Blick in den Einsteigerkurs",
+        "sections": [
+          [
+            "Der Kurs",
+            "Eine Gruppe von Jugendlichen meldet sich für einen Einsteigerkurs an. Beim Start erklärt der Trainer den Umgang mit Gurt und Seil. Die Teilnehmer üben zu zweit, wie sie sich vor dem Klettern gegenseitig überprüfen. Anschließend beobachtet der Trainer die Gruppe, greift bei Unsicherheiten ein und gibt Rückmeldung."
+          ],
+          [
+            "Wofür die Gruppe bezahlt",
+            "Im Preis sind die Anleitung und die Betreuung während des Kurses enthalten. Gurte und Seile stehen für die Stunde bereit und bleiben danach in der Halle. Die Gruppe nimmt keine neue Ware mit. Sie hat für eine Leistung bezahlt. Bei der betrachteten Tätigkeit steht die Betreuung beim Klettern im Mittelpunkt."
+          ],
+          [
+            "Sechs Arten von Service",
+            "Beratung hilft bei einer Entscheidung. Eine Versicherung bietet vereinbarten Schutz vor finanziellen Folgen eines Schadens. Eine Reparatur behebt einen Defekt. Betreuung begleitet und unterstützt Menschen bei einer Tätigkeit. Pflege umfasst etwa Hilfe im Alltag und bei der Körperpflege. Wartung erhält durch regelmäßige Kontrollen und Pflege die Funktion eines Geräts."
+          ]
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "type": "select",
+        "title": "Den Kletterkurs einordnen",
+        "prompt": "Ordnet die beschriebene Leistung der Kletterhalle ein.",
+        "options": null,
+        "rows": [
+          [
+            "Untergruppe",
+            "Sonstige Dienstleistungsunternehmen",
+            [
+              "Handwerksunternehmen",
+              "Industrieunternehmen",
+              "Handelsunternehmen",
+              "Sonstige Dienstleistungsunternehmen"
+            ]
+          ],
+          [
+            "Obergruppe",
+            "Dienstleistungsunternehmen",
+            [
+              "Fertigungsunternehmen",
+              "Dienstleistungsunternehmen"
+            ]
+          ]
+        ],
+        "hint": "Die Gruppe zahlt für Anleitung und Betreuung.",
+        "why": "Beim Kletterkurs steht eine Leistung für Kunden im Mittelpunkt. Der Kurs ist eine sonstige Dienstleistung."
+      },
+      {
+        "type": "select",
+        "title": "Servicearten unterscheiden",
+        "prompt": "Ordnet die passende Dienstleistung zu.",
+        "options": [
+          "Beratung",
+          "Versicherung",
+          "Reparatur",
+          "Betreuung",
+          "Pflege",
+          "Wartung"
+        ],
+        "rows": [
+          [
+            "Eine Fahrradwerkstatt behebt einen Defekt an der Bremse.",
+            "Reparatur"
+          ],
+          [
+            "Ein Fachmann empfiehlt ein passendes Fahrrad für den Schulweg.",
+            "Beratung"
+          ],
+          [
+            "Ein Versicherer bietet Schutz vor vereinbarten finanziellen Folgen eines Unfalls.",
+            "Versicherung"
+          ],
+          [
+            "Ein Trainer begleitet Jugendliche beim Klettern.",
+            "Betreuung"
+          ],
+          [
+            "Ein Pflegedienst hilft jemandem bei der Körperpflege.",
+            "Pflege"
+          ],
+          [
+            "Eine Fachkraft kontrolliert und schmiert regelmäßig eine Seilwinde.",
+            "Wartung"
+          ]
+        ],
+        "hint": "Eine Reparatur behebt einen Defekt. Wartung soll die Funktion erhalten.",
+        "why": "Die sechs Fälle zeigen verschiedene Arten von Leistungen, die Kunden von einem Unternehmen erhalten."
+      },
+      {
+        "type": "reason",
+        "title": "Gemeinsamkeit erklären",
+        "prompt": "Formuliert in einem Satz, was sonstige Dienstleistungsunternehmen ihren Kunden anbieten.",
+        "starter": "Diese Unternehmen bieten ihren Kunden …",
+        "model": "Sie erbringen einen Service für ihre Kunden, beispielsweise Betreuung, Beratung oder Reparatur. Bei diesen Tätigkeiten steht der Verkauf fertiger Waren nicht im Mittelpunkt.",
+        "criterion": "Nennt ihr den Service als Hauptleistung und grenzt ihr ihn vom Warenhandel ab?",
+        "hint": "Denkt daran, wofür die Kunden in den Fällen bezahlen."
+      }
+    ],
+    "summary": [
+      [
+        "Sonstige Dienstleistungsunternehmen",
+        [
+          "Erbringen eine Leistung für Kunden.",
+          "Beispiele: Beratung, Versicherung, Reparatur, Betreuung, Pflege und Wartung."
+        ]
+      ]
+    ],
+    "extra": [
+      "Die Kletterhalle verkauft auch Trinkflaschen. Ordnet den Kurs und den Flaschenverkauf getrennt ein.",
+      "Der Kurs ist eine sonstige Dienstleistung. Der Verkauf fertig eingekaufter Trinkflaschen ist Handel."
+    ]
+  }
+];
+const factoryImage = "data:image/jpeg;base64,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";
+
+const main = document.querySelector('#main');
+const storageKey = 'bwr7.unternehmenscheck.25.v1';
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+})[char]);
+const emptyProgress = () => ({unlocked:false, step:0, inputs:{}, checks:{}, completed:false, extra:false});
+const progress = Object.fromEntries(stations.map(s => [s.id, emptyProgress()]));
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+  if (saved && typeof saved === 'object') for (const station of stations) {
+    const old = saved[station.id];
+    if (!old || typeof old !== 'object') continue;
+    Object.assign(progress[station.id], {
+      unlocked: old.unlocked === true,
+      step: Math.min(station.tasks.length - 1, Math.max(0, Math.floor(Number(old.step) || 0))),
+      inputs: old.inputs && typeof old.inputs === 'object' ? old.inputs : {},
+      checks: old.checks && typeof old.checks === 'object' ? old.checks : {},
+      completed: old.completed === true,
+      extra: old.extra === true
+    });
+  }
+} catch {}
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch {}
+}
+let active = null;
+let view = 'home';
+let evaluated = false;
+let openReading = false;
+const button = (label, action, secondary = false, station = '') =>
+  '<button type="button" data-action="' + action + '"' +
+  (station ? ' data-station="' + station + '"' : '') +
+  (secondary ? ' class="secondary"' : '') + '>' + label + '</button>';
+const heading = s => '<div class="topline back"><span class="stage">Station ' +
+  (stations.indexOf(s)+1) + ' · ' + escape(s.detail) + '</span>' +
+  button('Stationsübersicht','home',true) + '</div><h1>' + escape(s.title) + '</h1>';
+function reports(s) {
+  return s.cards.map(card => '<article class="report"><p class="quiet compact">' +
+    escape(card.subtitle) + '</p><h3>' + escape(card.title) + '</h3>' +
+    (card.image ? '<img src="' + factoryImage + '" alt="Fertigungshalle für Snackautomaten">' : '') +
+    card.sections.map(([title,body]) => '<h4>' + escape(title) + '</h4><p>' + escape(body) + '</p>').join('') +
+    '</article>').join('');
+}
+function notes(s) {
+  return '<div class="summary-cols">' + s.summary.map(([label, items]) =>
+    '<section><h3>' + escape(label) + '</h3><ul>' +
+    items.map(item => '<li>' + escape(item) + '</li>').join('') + '</ul></section>'
+  ).join('') + '</div>';
+}
+function home() {
+  const done = stations.filter(s => progress[s.id].completed).length;
+  return '<div class="main-title"><h1>Unternehmenscheck</h1><p class="lead">Lest die Stationskarte, gebt den Code ein und löst die Aufgaben. Ihr könnt an jeder Station starten.</p></div>' +
+    '<p class="stage">' + done + ' von 3 Stationen abgeschlossen</p><div class="station-list">' +
+    stations.map((s,i) => {
+      const p = progress[s.id];
+      return '<article class="station"><span class="place">Station ' + (i+1) + '</span><h2>' +
+        escape(s.title) + '</h2><p>' + escape(s.detail) + '</p>' +
+        button(p.completed ? 'Ergebnis ansehen' : p.unlocked ? 'Weiterarbeiten' : 'Stationscode eingeben','enter',false,s.id) +
+        '</article>';
+    }).join('') + '</div><div class="actions">' +
+    (done === 3 ? button('Ergebnisübersicht','summary') : '') +
+    (stations.some(s => progress[s.id].unlocked) ? button('Alle Stationen zurücksetzen','reset',true) : '') +
+    '</div><p class="quiet" style="margin-top:1.1rem">Die App speichert eure Antworten nur auf diesem Gerät.</p>';
+}
+function unlock(s) {
+  return heading(s) + '<section class="task unlock"><h2>Station öffnen</h2>' +
+    '<p>Lest eure Stationskarte und gebt den Code darauf ein.</p><label for="code">Stationscode</label><br>' +
+    '<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
+    '<p id="feedback" role="status"></p>' + button('Station starten','unlock') + '</section>';
+}
+function introduction(s) {
+  return heading(s) + '<section class="reading">' + reports(s) + '</section>' + button('Zu den Aufgaben','start');
+}
+function current() {
+  const p = progress[active.id];
+  return [p, active.tasks[p.step], p.inputs[p.step] ?? {}];
+}
+function selectInputs(t, p, value, checked) {
+  return t.rows.map(([label, correct, choices], i) => {
+    const state = evaluated ? (value[i] === correct ? ' good' : ' bad') : '';
+    return '<label class="question-row' + state + '"><span>' + escape(label) +
+      '</span><select data-answer="' + i + '"' + (checked ? ' disabled' : '') +
+      '><option value="">Auswählen</option>' + (choices || t.options).map(option =>
+      '<option value="' + escape(option) + '"' + (value[i] === option ? ' selected' : '') + '>' + escape(option) +
+      '</option>').join('') + '</select></label>';
+  }).join('');
+}
+function objectiveFeedback(t,value,checked) {
+  if (!evaluated && !checked) return '';
+  if (checked) return '<p class="result ok"><strong>Richtig.</strong> ' + escape(t.why) + '</p>';
+  const score = t.type === 'select' ? t.rows.filter((row,i) => value[i] === row[1]).length : null;
+  return '<p class="result warn"><strong>' + (score === null ? 'Tipp' : score + ' von ' + t.rows.length +
+    ' passen.') + '</strong> ' + escape(t.hint) + '</p>';
+}
+function reasonInputs(t, value, checked) {
+  const showModel = Boolean(value.modelShown);
+  const compare = showModel ? '<div class="result"><strong>Musterantwort</strong><p>' + escape(t.model) +
+    '</p><p class="compact">' + escape(t.criterion) + '</p></div>' +
+    '<label class="choice"><input type="checkbox" data-compared' + (checked?' checked':'') +
+    '> Wir haben unsere Antwort verglichen.</label>' : '';
+  return '<label for="reason">Eure Antwort</label><textarea id="reason" maxlength="700" data-written placeholder="' +
+    escape(t.starter) + '">' + escape(value.text) + '</textarea><div class="actions">' +
+    button(showModel ? 'Musterantwort erneut ansehen' : 'Musterantwort anzeigen','check',true) +
+    '</div><div id="feedback" tabindex="-1" role="status">' +
+    (evaluated && !showModel ? '<p class="result warn">Schreibt zuerst eine eigene Antwort. ' + escape(t.hint) + '</p>' : '') +
+    compare + '</div>';
+}
+function task(s) {
+  const [p,t,value] = current();
+  const checked = p.checks[p.step] === true;
+  let controls;
+  if (t.type === 'reason') controls = reasonInputs(t,value,checked);
+  else {
+    const fields = t.type === 'select' ? selectInputs(t,p,value,checked) :
+      '<fieldset><legend class="hidden-label">Antworten wählen</legend>' +
+      t.options.map((option,i) => '<label class="choice"><input type="checkbox" data-answer="' + i + '"' +
+        (value[i] ? ' checked' : '') + (checked ? ' disabled' : '') + '>' + escape(option) + '</label>').join('') +
+      '</fieldset>';
+    controls = fields + '<div class="actions">' + (checked ? '' : button('Antwort prüfen','check',true)) +
+      '</div><div id="feedback" tabindex="-1" role="status">' + objectiveFeedback(t,value,checked) + '</div>';
+  }
+  return heading(s) + '<details class="reading"' + (openReading ? ' open' : '') +
+    '><summary>Stationskarte nachlesen</summary>' + reports(s) + '</details>' +
+    '<div class="step-count stage">Aufgabe ' + (p.step+1) + ' von ' + s.tasks.length +
+    '<progress max="' + s.tasks.length + '" value="' + (p.step+1) + '" aria-label="Aufgabenfortschritt"></progress></div>' +
+    '<section class="task"><h2>' + escape(t.title) + '</h2><p>' + escape(t.prompt) + '</p>' + controls +
+    '<div class="actions">' + (p.step ? button('Vorherige Aufgabe','previous',true) : '') +
+    '<button type="button" data-action="next"' + (checked ? '' : ' disabled') + '>' +
+    (p.step+1 === s.tasks.length ? 'Station abschließen' : 'Nächste Aufgabe') + '</button></div></section>';
+}
+function answerLog(s) {
+  const p = progress[s.id];
+  return s.tasks.flatMap((t,i) => {
+    const own = p.inputs[i]?.text;
+    return t.type === 'reason' && own ? ['<div class="report"><h3>' + escape(t.title) +
+      '</h3><p class="own-answer">' + escape(own) + '</p></div>'] : [];
+  }).join('');
+}
+function finished(s) {
+  const done = stations.every(station => progress[station.id].completed);
+  return heading(s) + '<h2>Ergebnis für euer Arbeitsblatt</h2><p>Übertragt die Stichpunkte in den passenden Teil des Schaubilds.</p>' +
+    notes(s) + '<details class="reading extras"><summary>Eure Begründung nachlesen</summary>' + answerLog(s) +
+    '</details><section class="task extras"><h3>Zusatz für Schnelle</h3><p>' + escape(s.extra[0]) + '</p>' +
+    (progress[s.id].extra ? '<p class="result">' + escape(s.extra[1]) + '</p>' : button('Vergleichsantwort anzeigen','extra',true)) +
+    '</section><div class="actions extras">' + button('Nächste Station wählen','home') +
+    (done ? button('Ergebnisübersicht','summary',true) : '') + button('Station wiederholen','redo',true) + '</div>';
+}
+function summary() {
+  return '<div class="back">' + button('Stationsübersicht','home',true) + '</div><h1>Ergebnisübersicht</h1>' +
+    '<p>Alle drei Stationen sind abgeschlossen. Übertragt die Ergebnisse in Stichpunkten auf euer Arbeitsblatt.</p>' +
+    stations.map((s,i) => '<section class="extras"><h2>Station ' + (i+1) + ' · ' + escape(s.title) + '</h2>' +
+      notes(s) + '</section>').join('');
+}
+function render(focus = true) {
+  main.innerHTML = view === 'home' ? home() : view === 'unlock' ? unlock(active) :
+    view === 'reading' ? introduction(active) : view === 'task' ? task(active) :
+    view === 'finished' ? finished(active) : summary();
+  if (focus) main.focus();
+}
+function go(next) {
+  view = next;
+  evaluated = false;
+  openReading = false;
+  render();
+}
+function changeInput(target, key, value) {
+  const [p,t,input] = current();
+  input[key] = value;
+  p.inputs[p.step] = input;
+  if (t.type === 'reason') {
+    p.checks[p.step] = false;
+    main.querySelector('[data-action="next"]').disabled = true;
+    const comparison = main.querySelector('[data-compared]');
+    if(comparison) comparison.checked = false;
+  }
+  save();
+}
+function check() {
+  const [p,t,value] = current();
+  evaluated = true;
+  if (t.type === 'reason') value.modelShown = Boolean(String(value.text || '').trim());
+  if (t.type === 'select') p.checks[p.step] = t.rows.every((row,i) => value[i] === row[1]);
+  if (t.type === 'multi') {
+    const picked = t.options.flatMap((_,i) => value[i] ? [i] : []);
+    p.checks[p.step] = picked.length === t.answer.length && t.answer.every(i => picked.includes(i));
+  }
+  p.inputs[p.step] = value;
+  openReading = Boolean(main.querySelector('.reading')?.open);
+  save();
+  render(false);
+  const feedback = main.querySelector('#feedback');
+  feedback?.focus({preventScroll:true});
+  feedback?.scrollIntoView({block:'nearest'});
+}
+function unlockStation() {
+  const field = main.querySelector('#code');
+  if (field.value.trim().toUpperCase() !== active.code) {
+    main.querySelector('#feedback').textContent = 'Der Code passt noch nicht. Vergleicht ihn mit eurer Stationskarte.';
+    field.focus();
+    return;
+  }
+  progress[active.id].unlocked = true;
+  save();
+  go('reading');
+}
+main.addEventListener('input', event => {
+  if (view === 'task' && event.target.matches('[data-written]')) changeInput(event.target,'text',event.target.value);
+});
+main.addEventListener('change', event => {
+  if (view !== 'task') return;
+  const target = event.target;
+  if (target.matches('[data-answer]')) {
+    changeInput(target,target.dataset.answer,target.type === 'checkbox' ? target.checked : target.value);
+  }
+  if (target.matches('[data-compared]')) {
+    const [p,,input] = current();
+    p.checks[p.step] = target.checked && Boolean(String(input.text || '').trim());
+    main.querySelector('[data-action="next"]').disabled = !p.checks[p.step];
+    save();
+  }
+});
+main.addEventListener('keydown',event => {
+  if (view === 'unlock' && event.key === 'Enter' && event.target.id === 'code') unlockStation();
+});
+main.addEventListener('click', event => {
+  const target = event.target.closest('button[data-action]');
+  if (!target || target.disabled) return;
+  switch (target.dataset.action) {
+    case 'home': go('home'); break;
+    case 'enter': {
+      active = stations.find(s => s.id === target.dataset.station);
+      const p = progress[active.id];
+      go(p.completed ? 'finished' : p.unlocked ? 'reading' : 'unlock');
+      break;
+    }
+    case 'unlock': unlockStation(); break;
+    case 'start': go('task'); break;
+    case 'check': check(); break;
+    case 'next': {
+      const [p] = current();
+      if (!p.checks[p.step]) return;
+      const done = p.step + 1 === active.tasks.length;
+      if (done) p.completed = true;
+      else p.step++;
+      save();
+      go(done ? 'finished' : 'task');
+      break;
+    }
+    case 'previous': progress[active.id].step--; save(); go('task'); break;
+    case 'summary': if (stations.every(s => progress[s.id].completed)) go('summary'); break;
+    case 'extra': progress[active.id].extra = true; save(); render(false); break;
+    case 'redo':
+      if (window.confirm('Die Antworten dieser Station löschen und neu beginnen?')) {
+        progress[active.id] = {...emptyProgress(),unlocked:true};
+        save();
+        go('reading');
+      }
+      break;
+    case 'reset':
+      if (window.confirm('Alle Antworten auf diesem Gerät löschen und neu beginnen?')) {
+        for (const s of stations) progress[s.id] = emptyProgress();
+        save();
+        go('home');
+      }
+      break;
+  }
+});
+render(false);
+</script>
+</body>
+</html>
