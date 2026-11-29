@@ -70,7 +70,11 @@ const stations = [
           ],
           [
             "So ist ein Handwerksbetrieb oft organisiert",
-            "Handwerksunternehmen sind meist klein oder mittelgroß und haben eher wenige Beschäftigte. Häufig leitet eine Meisterin oder ein Meister den Betrieb. Die Arbeit übernehmen überwiegend ausgebildete Fachkräfte. Baur ist ein Beispiel für eine kleinere Schlosserei, die Metallbauer ausbildet. Mit den selbst hergestellten Bauteilen gehört sie zu den Fertigungsunternehmen."
+            "Handwerksunternehmen sind meist klein oder mittelgroß und haben eher wenige Beschäftigte. Häufig leitet eine Meisterin oder ein Meister den Betrieb. Die Arbeit übernehmen überwiegend ausgebildete Fachkräfte. Baur ist ein Beispiel für eine kleinere Schlosserei, die Metallbauer ausbildet. Die Obergruppe heißt Fertigungsunternehmen: Diese Betriebe stellen Waren selbst her. Baur gehört darin zur Untergruppe Handwerksunternehmen."
+          ],
+          [
+            "Ein Geländer durchläuft drei Wirtschaftsbereiche",
+            "Zuerst wird im Bergbau Eisenerz gewonnen. Das ist Urproduktion (erster Wirtschaftsbereich). Danach wird das Erz zu Stahl verarbeitet. Eine Schlosserei wie Baur fertigt daraus ein Geländer. Beides gehört zur Fertigung (zweiter Wirtschaftsbereich). Zuletzt verkauft ein Fachhändler das fertige Geländer an einen Kunden. Der Handel gehört zu den Dienstleistungen (dritter Wirtschaftsbereich)."
           ]
         ],
         "banner": {
@@ -92,7 +96,7 @@ const stations = [
           ],
           [
             "Herstellung im größeren Maßstab",
-            "Große Industrieunternehmen können Werke in mehreren Ländern haben. KUKA fertigt zum Beispiel auch außerhalb Deutschlands. Mit der Herstellung eigener Roboter ist KUKA ein Fertigungsunternehmen, genauer ein Industrieunternehmen. Vergleicht seine Arbeitsweise mit der Herstellung eines einzelnen Geländers nach Maß."
+            "Große Industrieunternehmen können Werke in mehreren Ländern haben. KUKA fertigt zum Beispiel auch außerhalb Deutschlands. KUKA stellt eigene Roboter her. Deshalb gehört KUKA wie Baur zur Obergruppe Fertigungsunternehmen. Darin gehört KUKA zur Untergruppe Industrieunternehmen."
           ]
         ],
         "banner": {
@@ -105,23 +109,36 @@ const stations = [
       {
         "type": "select",
         "title": "Beide Betriebe einordnen",
-        "prompt": "Ordnet die beiden Betriebe anhand der Berichte zu.",
-        "options": [
-          "Handwerksunternehmen",
-          "Industrieunternehmen"
-        ],
+        "prompt": "Beide Betriebe stellen selbst Waren her. Ordnet sie zuerst der passenden Obergruppe zu. Wählt danach für jeden Betrieb die passende Untergruppe.",
+        "options": null,
         "rows": [
           [
-            "Baur-Metalltechnik",
-            "Handwerksunternehmen"
+            "Obergruppe für beide Betriebe",
+            "Fertigungsunternehmen",
+            [
+              "Fertigungsunternehmen",
+              "Dienstleistungsunternehmen"
+            ]
           ],
           [
-            "KUKA · Werk Augsburg",
-            "Industrieunternehmen"
+            "Untergruppe für Baur-Metalltechnik",
+            "Handwerksunternehmen",
+            [
+              "Handwerksunternehmen",
+              "Industrieunternehmen"
+            ]
+          ],
+          [
+            "Untergruppe für KUKA · Werk Augsburg",
+            "Industrieunternehmen",
+            [
+              "Handwerksunternehmen",
+              "Industrieunternehmen"
+            ]
           ]
         ],
         "hint": "Vergleicht die Arbeit nach Kundenmaß mit der Montage an aufeinander abgestimmten Arbeitsstationen.",
-        "why": "Beide stellen Sachgüter her. Baur fertigt Bauteile nach Maß. KUKA baut Roboter an aufeinander abgestimmten Arbeitsstationen und setzt dabei automatisierte Anlagen ein."
+        "why": "Beide Betriebe gehören zur Obergruppe Fertigungsunternehmen. In dieser Obergruppe gehört Baur zum Handwerk und KUKA zur Industrie."
       },
       {
         "type": "select",
@@ -188,9 +205,43 @@ const stations = [
         "model": "Die Fachkräfte fertigen das Geländer passend für einen konkreten Auftrag. Sie setzen die Maschinen dabei als Hilfsmittel ein.",
         "criterion": "Nennt ihr die Fertigung nach Kundenmaß und erklärt ihr, welche Rolle die Maschinen spielen?",
         "hint": "Vergleicht, wie ein Geländer nach Kundenmaß und wie Industrieroboter im Werk entstehen."
+      },
+      {
+        "type": "select",
+        "title": "Ein Geländer durchläuft drei Wirtschaftsbereiche",
+        "prompt": "Ordnet jedem Schritt den passenden Wirtschaftsbereich zu.",
+        "options": [
+          "Urproduktion (1. Wirtschaftsbereich)",
+          "Fertigung (2. Wirtschaftsbereich)",
+          "Dienstleistungen (3. Wirtschaftsbereich)"
+        ],
+        "rows": [
+          [
+            "Zuerst – Im Bergbau wird Eisenerz gewonnen.",
+            "Urproduktion (1. Wirtschaftsbereich)"
+          ],
+          [
+            "Danach – Eine Schlosserei fertigt aus Stahl ein Geländer.",
+            "Fertigung (2. Wirtschaftsbereich)"
+          ],
+          [
+            "Zuletzt – Ein Fachhändler verkauft das fertige Geländer.",
+            "Dienstleistungen (3. Wirtschaftsbereich)"
+          ]
+        ],
+        "hint": "Unterscheidet Rohstoffgewinnung, Herstellung und Verkauf.",
+        "why": "Zuerst: Urproduktion. Danach: Fertigung. Zuletzt: Dienstleistungen. Der Verkauf durch den Fachhändler gehört zum Handel."
       }
     ],
     "summary": [
+      [
+        "Drei Wirtschaftsbereiche",
+        [
+          "Zuerst: Urproduktion gewinnt Rohstoffe.",
+          "Danach: Fertigung stellt Waren her. Handwerk und Industrie sind zwei Untergruppen der Fertigungsunternehmen.",
+          "Zuletzt: Dienstleistungen. Dazu zählt auch der Verkauf durch den Handel."
+        ]
+      ],
       [
         "Handwerk",
         [
@@ -230,7 +281,7 @@ const stations = [
         "sections": [
           [
             "Vom Hersteller in den Laden",
-            "Ein Fahrradhersteller baut ein Fahrrad. Radwelt Reim kauft das fertige Rad ein, nimmt es in sein Sortiment auf und verkauft es im Laden weiter. Dort können die Kunden verschiedene Modelle vergleichen und ausprobieren."
+            "Zuerst wird im Bergbau Eisenerz gewonnen. Das gehört zur Urproduktion. Danach entsteht aus dem Erz Stahl, aus dem ein Hersteller ein Fahrrad mit Stahlrahmen baut. Diese Arbeit gehört zur Fertigung. Zuletzt kauft Radwelt Reim das fertige Fahrrad ein und verkauft es weiter. Dieser Handel gehört zum Dienstleistungsbereich. Im Laden können Kunden verschiedene Modelle vergleichen und ausprobieren."
           ],
           [
             "Wer kauft hier ein?",
@@ -238,7 +289,7 @@ const stations = [
           ],
           [
             "Verkauf oder Herstellung?",
-            "Wer fertige Waren einkauft und weiterverkauft, betreibt Handel. Der Fahrradverkauf bei Radwelt Reim gehört daher zur Untergruppe Handelsunternehmen. Handel zählt in unserer Einteilung zur Obergruppe Dienstleistungsunternehmen. Eine Fahrradreparatur ist eine sonstige Dienstleistung. Snack Attack stellt seine Automaten selbst her. Der Verkauf dieser eigenen Produkte gehört zum Geschäft eines Fertigungsunternehmens."
+            "Beim Fahrradverkauf ist die Obergruppe Dienstleistungsunternehmen. Darin gehört der Einkauf und Weiterverkauf fertiger Waren zur Untergruppe Handelsunternehmen. Eine Fahrradreparatur ist eine sonstige Dienstleistung. Baur-Metalltechnik aus Bobingen fertigt seine Geländer selbst. Auch wenn Baur seine eigenen Geländer verkauft, gehört der Betrieb wegen der eigenen Herstellung zu den Fertigungsunternehmen."
           ]
         ],
         "banner": {
@@ -250,29 +301,29 @@ const stations = [
     "tasks": [
       {
         "type": "select",
-        "title": "Den Warenweg darstellen",
-        "prompt": "Bringt die Schritte in ihre richtige Reihenfolge.",
+        "title": "Den Weg eines Fahrrads darstellen",
+        "prompt": "Ordnet jedem Schritt den passenden Wirtschaftsbereich zu.",
         "options": [
-          "1 · Zuerst",
-          "2 · Danach",
-          "3 · Zuletzt"
+          "Urproduktion (1. Wirtschaftsbereich)",
+          "Fertigung (2. Wirtschaftsbereich)",
+          "Dienstleistungen (3. Wirtschaftsbereich)"
         ],
         "rows": [
           [
-            "Radwelt Reim verkauft ein Fahrrad weiter.",
-            "3 · Zuletzt"
+            "Zuerst – Im Bergbau wird Eisenerz gewonnen.",
+            "Urproduktion (1. Wirtschaftsbereich)"
           ],
           [
-            "Ein Hersteller baut ein Fahrrad.",
-            "1 · Zuerst"
+            "Danach – Ein Hersteller baut ein Fahrrad mit Stahlrahmen.",
+            "Fertigung (2. Wirtschaftsbereich)"
           ],
           [
-            "Radwelt Reim kauft das fertige Fahrrad ein.",
-            "2 · Danach"
+            "Zuletzt – Radwelt Reim kauft das fertige Fahrrad ein und verkauft es weiter.",
+            "Dienstleistungen (3. Wirtschaftsbereich)"
           ]
         ],
-        "hint": "Das Fahrrad ist fertig, bevor der Händler es in sein Sortiment aufnimmt.",
-        "why": "Der Hersteller baut das Fahrrad, Radwelt Reim kauft es ein und verkauft es weiter."
+        "hint": "Ordnet Rohstoffgewinnung, Herstellung und Weiterverkauf den drei Wirtschaftsbereichen zu.",
+        "why": "Zuerst: Urproduktion. Danach: Fertigung. Zuletzt: Dienstleistungen. Der Weiterverkauf des Fahrrads ist Handel."
       },
       {
         "type": "multi",
@@ -293,11 +344,19 @@ const stations = [
       {
         "type": "select",
         "title": "Den Händler einordnen",
-        "prompt": "Ordnet den Fahrradverkauf bei Radwelt Reim einer Untergruppe und einer Obergruppe zu.",
+        "prompt": "Wählt zuerst die Obergruppe für den Fahrradverkauf. Ordnet ihn danach der passenden Untergruppe innerhalb dieser Obergruppe zu.",
         "options": null,
         "rows": [
           [
-            "Untergruppe",
+            "Obergruppe – Zu welcher Hauptgruppe gehört die Tätigkeit?",
+            "Dienstleistungsunternehmen",
+            [
+              "Fertigungsunternehmen",
+              "Dienstleistungsunternehmen"
+            ]
+          ],
+          [
+            "Untergruppe – Um welche Art von Betrieb geht es hier?",
             "Handelsunternehmen",
             [
               "Handwerksunternehmen",
@@ -305,27 +364,19 @@ const stations = [
               "Handelsunternehmen",
               "Sonstige Dienstleistungsunternehmen"
             ]
-          ],
-          [
-            "Obergruppe",
-            "Dienstleistungsunternehmen",
-            [
-              "Fertigungsunternehmen",
-              "Dienstleistungsunternehmen"
-            ]
           ]
         ],
         "hint": "Achtet darauf, was mit den eingekauften Fahrrädern geschieht.",
-        "why": "In dieser Einteilung ist ein Handelsunternehmen eine Art von Dienstleistungsunternehmen."
+        "why": "Die Obergruppe heißt Dienstleistungsunternehmen. Radwelt Reim kauft fertige Fahrräder ein und verkauft sie weiter. Das gehört zur Untergruppe Handelsunternehmen."
       },
       {
         "type": "reason",
         "title": "Eigene Produkte und Handelsware",
-        "prompt": "Erklärt, warum Snack Attack trotz des Verkaufs eigener Automaten ein Fertigungsunternehmen ist.",
-        "starter": "Snack Attack gehört zu den Fertigungsunternehmen, weil …",
-        "model": "Snack Attack fertigt die eigenen Automaten und verkauft sie anschließend. Radwelt Reim kauft fertige Fahrräder ein und verkauft sie weiter.",
+        "prompt": "Erklärt, warum Baur-Metalltechnik trotz des Verkaufs eigener Geländer ein Fertigungsunternehmen ist.",
+        "starter": "Baur-Metalltechnik gehört zu den Fertigungsunternehmen, weil …",
+        "model": "Baur-Metalltechnik stellt die Geländer selbst her und verkauft sie anschließend. Radwelt Reim kauft fertige Fahrräder ein und verkauft sie weiter.",
         "criterion": "Unterscheidet ihr eigene Herstellung und Weiterverkauf eingekaufter Ware?",
-        "hint": "Verfolgt den Automaten und das Fahrrad zurück bis zu ihrer Herstellung."
+        "hint": "Vergleicht, wer das Geländer und wer das Fahrrad herstellt."
       }
     ],
     "summary": [
@@ -363,7 +414,7 @@ const stations = [
           ],
           [
             "Wofür bezahlt die Kundin?",
-            "Die Kundin erhält ihren eigenen Schlüssel zurück und bezahlt für die Reparatur. Bei diesem Auftrag steht die Arbeit für die Kundin im Mittelpunkt. Das ist eine Leistung für Kunden. Die Untergruppe heißt sonstige Dienstleistungsunternehmen und gehört zur Obergruppe Dienstleistungsunternehmen."
+            "Die Kundin erhält ihren eigenen Schlüssel zurück und bezahlt für die Reparatur. Weil hier eine Leistung für die Kundin im Mittelpunkt steht, gehört der Auftrag zur Obergruppe Dienstleistungsunternehmen. Darin gehört die Reparatur zur Untergruppe sonstige Dienstleistungsunternehmen."
           ],
           [
             "Weitere Arten von Service",
@@ -376,11 +427,19 @@ const stations = [
       {
         "type": "select",
         "title": "Den Reparaturauftrag einordnen",
-        "prompt": "Ordnet die beschriebene Autoschlüsselreparatur bei ASK-TOOLS ein.",
+        "prompt": "Wählt zuerst die Obergruppe für die Autoschlüsselreparatur. Ordnet sie danach der passenden Untergruppe innerhalb dieser Obergruppe zu.",
         "options": null,
         "rows": [
           [
-            "Untergruppe",
+            "Obergruppe – Zu welcher Hauptgruppe gehört die Tätigkeit?",
+            "Dienstleistungsunternehmen",
+            [
+              "Fertigungsunternehmen",
+              "Dienstleistungsunternehmen"
+            ]
+          ],
+          [
+            "Untergruppe – Um welche Art von Betrieb geht es hier?",
             "Sonstige Dienstleistungsunternehmen",
             [
               "Handwerksunternehmen",
@@ -388,18 +447,10 @@ const stations = [
               "Handelsunternehmen",
               "Sonstige Dienstleistungsunternehmen"
             ]
-          ],
-          [
-            "Obergruppe",
-            "Dienstleistungsunternehmen",
-            [
-              "Fertigungsunternehmen",
-              "Dienstleistungsunternehmen"
-            ]
           ]
         ],
         "hint": "Die Kundin erhält ihren eigenen Autoschlüssel zurück. Überlegt, wofür sie bezahlt.",
-        "why": "Die Fachkraft behebt einen Defekt am vorhandenen Schlüssel. Die Reparatur ist eine sonstige Dienstleistung."
+        "why": "Die Obergruppe heißt Dienstleistungsunternehmen. Die Fachkraft behebt einen Defekt an einem vorhandenen Schlüssel. Die Reparatur gehört zur Untergruppe sonstige Dienstleistungsunternehmen."
       },
       {
         "type": "select",
@@ -475,6 +526,8 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 })[char]);
 const emptyProgress = () => ({unlocked:false, step:0, inputs:{}, checks:{}, completed:false, extra:false});
 const progress = Object.fromEntries(stations.map(s => [s.id, emptyProgress()]));
+const revision = 2;
+const changedTasks = {werk:[0,3], handel:[0,2,3], service:[0]};
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
   if (saved && typeof saved === 'object') for (const station of stations) {
@@ -488,10 +541,19 @@ try {
       completed: old.completed === true,
       extra: old.extra === true
     });
+    if (saved.revision !== revision && progress[station.id].unlocked) {
+      const entry = progress[station.id];
+      for (const index of changedTasks[station.id]) {
+        delete entry.checks[index];
+        delete entry.inputs[index];
+      }
+      entry.step = Math.min(entry.step, changedTasks[station.id][0]);
+      entry.completed = false;
+    }
   }
 } catch {}
 function save() {
-  try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch {}
+  try { localStorage.setItem(storageKey, JSON.stringify({...progress, revision})); } catch {}
 }
 let active = null;
 let view = 'home';
@@ -568,7 +630,7 @@ function reasonInputs(t, value, checked) {
   const compare = showModel ? '<div class="result"><strong>Musterantwort</strong><p>' + escape(t.model) +
     '</p><p class="compact">' + escape(t.criterion) + '</p></div>' +
     '<label class="choice"><input type="checkbox" data-compared' + (checked?' checked':'') +
-    '> Wir haben unsere Antwort verglichen.</label>' : '';
+    '> Ich habe meine Antwort verglichen und ggf. angepasst.</label>' : '';
   return '<label for="reason">Eure Antwort</label><textarea id="reason" maxlength="700" data-written placeholder="' +
     escape(t.starter) + '">' + escape(value.text) + '</textarea><div class="actions">' +
     button(showModel ? 'Musterantwort erneut ansehen' : 'Musterantwort anzeigen','check',true) +
