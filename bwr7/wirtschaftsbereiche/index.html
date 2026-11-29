@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wirtschaftsbereiche | BwR 7</title>
+<style>
+:root{font:17px/1.55 system-ui,sans-serif;color:#152d45;background:#f5f8fa;--green:#247750;--orange:#a45b13;--violet:#5d48ae}
+*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #d6e0e7}nav,main{max-width:1050px;margin:auto;padding:1rem 1.25rem}nav{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}nav strong{margin-right:auto}button{font:inherit;cursor:pointer;border:1px solid #c1ced8;background:white;color:#152d45;border-radius:.65rem;padding:.55rem .8rem;text-align:left}button:hover{border-color:#152d45}button:focus-visible,select:focus-visible{outline:3px solid #005ec4;outline-offset:3px}button:disabled{cursor:default;opacity:.47}.primary{background:#152d45;color:white;border-color:#152d45}h1,h2,p{margin:0 0 .9rem}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08}h2{font-size:1.35rem;line-height:1.25}.lead{max-width:44rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}.tile,.panel{background:#fff;border:1px solid #d6e0e7;border-radius:1rem;padding:1.15rem}.tile{border-top:6px solid var(--accent)}.tile .symbol{font-size:2.9rem;line-height:1.15;margin-bottom:.4rem}.tile h2,.label{color:var(--accent)}.label{font-weight:700}.tile button{margin-top:.45rem}.count{font-size:.9rem;color:#445b70}.panel{max-width:47rem;margin:1rem 0}.actions{display:flex;gap:.55rem;flex-wrap:wrap;margin:.9rem 0}.answer{display:block;width:100%;margin:.5rem 0}.answer[aria-pressed=true]{border:2px solid #152d45;background:#eaf2fb}.feedback{padding:.8rem 1rem;border-left:4px solid #8a5108;background:#fff1da}.correct{border-color:#247750;background:#e7f4ec}.field{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:center;margin:.55rem 0}select{font:inherit;width:100%;padding:.4rem}.meta{margin-top:1.4rem;font-size:.9rem;color:#445b70}details{margin-top:1rem}summary{cursor:pointer}@media(max-width:740px){.grid{grid-template-columns:1fr}.field{grid-template-columns:1fr}}
+</style>
+</head>
+<body><header><nav><strong>BwR 7 · Wirtschaftsbereiche</strong><button data-action="home">Übersicht</button><button data-action="results">Meine Ergebnisse</button></nav></header><main id="main" tabindex="-1"></main>
+<script>
+'use strict';
+const options=['Primärer Sektor','Sekundärer Sektor','Tertiärer Sektor'];
+const colors=['#247750','#a45b13','#5d48ae'];
+const item=(title,text,choices,answer,hint,why)=>({title,text,choices,answer,hint,why});
+const sector=(text,answer,hint,why)=>item('Tätigkeit zuordnen',text,options,answer,hint,why);
+const match=(title,text,pairs,hint,why)=>({title,text,pairs,hint,why});
+const areas=[
+ {title:options[0],short:'Urproduktion',symbol:'🌾',intro:'Rohstoffe aus der Natur gewinnen',text:'Auf einem Obsthof reifen Äpfel an den Bäumen. Die Beschäftigten pflegen die Bäume und ernten die Früchte. Der Betrieb gewinnt ein Naturerzeugnis, das er später an eine Mosterei liefern kann. Zur Urproduktion zählen auch Forstwirtschaft, Fischerei und Bergbau. Ein Betrieb bleibt in diesem Sektor, wenn er bei der Rohstoffgewinnung Maschinen einsetzt.',qs:[
+ item('Tätigkeit erkennen','Der Obsthof erntet Äpfel. Was ist der Kern seiner Arbeit?',['Er bietet eine Reparatur an.','Er gewinnt Naturerzeugnisse.','Er stellt ein neues Produkt her.'],1,'Achte darauf, woher die Äpfel kommen.','Die Äpfel wachsen am Baum und werden geerntet. Damit gewinnt der Hof ein Naturerzeugnis.'),
+ {...item('Zwei Betriebe auswählen','Wähle die beiden Betriebe, die Rohstoffe aus der Natur gewinnen.',['Fischereibetrieb','Saftfabrik','Forstbetrieb','Supermarkt'],[0,2],'Unterscheide Fischfang und Holzernte von Herstellung und Verkauf.','Fischerei und Forstwirtschaft gewinnen Rohstoffe aus der Natur.'),multi:true},
+ match('Branchen und Rohstoffe','Ordne jede Branche ihrem Rohstoff zu.',[['Bergbau','Erz'],['Fischerei','Fisch'],['Landwirtschaft','Kartoffeln']],'Denk daran, was die Betriebe abbauen, fangen oder ernten.','Bergbau gewinnt Erz, Fischerei gewinnt Fisch und Landwirtschaft erntet zum Beispiel Kartoffeln.'),
+ item('Eine Entscheidung begründen','Ein Betrieb erntet Holz mit einer großen Maschine. Welche Begründung passt?',['Primär, weil er Holz aus der Natur gewinnt.','Sekundär, weil er eine Maschine nutzt.','Tertiär, weil Holz verkauft werden kann.'],0,'Beurteile die Tätigkeit im Beispiel.','Die Maschine hilft bei der Holzgewinnung. Entscheidend bleibt, dass Holz aus der Natur gewonnen wird.')]},
+ {title:options[1],short:'Verarbeitung',symbol:'🍞',intro:'Güter herstellen',text:'Eine Mosterei presst Äpfel und füllt den Saft in Flaschen. Sie stellt also aus dem Rohstoff ein neues Produkt her. Auch eine Schreinerei verarbeitet Holz zu Möbeln. Betriebe der Industrie, des produzierenden Handwerks und des Baugewerbes gehören mit diesen Tätigkeiten zum sekundären Sektor.',qs:[
+ item('Tätigkeit erkennen','Welche Tätigkeit zeigt die Verarbeitung besonders deutlich?',['Äpfel pflücken','Apfelsaft pressen','Apfelsaft verkaufen'],1,'Suche die Tätigkeit, bei der ein neues Gut entsteht.','Beim Pressen wird aus Äpfeln ein neues Produkt: Apfelsaft.'),
+ {...item('Zwei Tätigkeiten auswählen','Welche zwei Tätigkeiten gehören zum sekundären Sektor?',['Fahrgäste befördern','Tische bauen','Häuser errichten','Forellen fangen'],[1,2],'Bei welcher Arbeit entsteht ein Gut oder ein Bauwerk?','Beim Bauen von Tischen und von Häusern werden Materialien verarbeitet.'),multi:true},
+ match('Vom Material zum Gut','Ordne das Material dem hergestellten Gut zu.',[['Mehl','Brot'],['Holz','Schrank'],['Leder','Schuh']],'Denk an Backstube, Schreinerei und Schuhwerkstatt.','Aus Mehl kann Brot, aus Holz ein Schrank und aus Leder ein Schuh hergestellt werden.'),
+ item('Eine Entscheidung begründen','Eine Bäckerin formt Brötchen aus Teig und backt sie. Welche Begründung passt?',['Primär, weil im Teig Getreide steckt.','Tertiär, weil Brötchen später verkauft werden.','Sekundär, weil sie Zutaten zu einem neuen Gut verarbeitet.'],2,'Beurteile hier das Backen.','Das Backen ist die Herstellung des Guts und gehört daher zur Verarbeitung.')]},
+ {title:options[2],short:'Handel und Dienstleistungen',symbol:'✂️',intro:'Waren verkaufen und Dienstleistungen erbringen',text:'Im Getränkemarkt stehen die Saftflaschen bereits fertig im Regal. Der Markt verkauft sie. Eine Friseurin schneidet Haare und ein Busbetrieb bringt Menschen ans Ziel. Beide erbringen Dienstleistungen. Handel, Verkehr, Banken und Friseurbetriebe gehören mit diesen Tätigkeiten zum tertiären Sektor.',qs:[
+ item('Tätigkeit erkennen','Was macht der Getränkemarkt im Beispiel?',['Er verkauft fertige Waren.','Er gewinnt Äpfel aus der Natur.','Er presst Äpfel zu Saft.'],0,'Beachte, in welchem Zustand die Flaschen in den Markt kommen.','Der Markt verkauft Saft, der bereits hergestellt wurde. Das ist Handel.'),
+ {...item('Zwei Tätigkeiten auswählen','Wähle die beiden Dienstleistungen.',['Erz abbauen','Haare schneiden','Jacken nähen','Fahrgäste befördern'],[1,3],'Suche Tätigkeiten, bei denen jemand eine Leistung für andere erbringt.','Haare schneiden und Fahrgäste befördern sind Dienstleistungen.'),multi:true},
+ match('Dienstleistungen und Betriebe','Ordne jeden Betrieb der passenden Tätigkeit zu.',[['Busunternehmen','Fahrgäste befördern'],['Friseursalon','Haare schneiden'],['Bank','Überweisungen ausführen']],'Denk daran, weshalb Kundinnen und Kunden diese Betriebe aufsuchen.','Busunternehmen befördern, Friseursalons schneiden Haare und Banken wickeln zum Beispiel Überweisungen ab.'),
+ item('Eine Entscheidung begründen','Eine Verkäuferin reicht fertige Brötchen über die Theke. Welche Begründung passt?',['Sekundär, weil sie in einer Bäckerei arbeitet.','Tertiär, weil sie Waren verkauft.','Primär, weil die Brötchen Getreide enthalten.'],1,'Beurteile die konkrete Tätigkeit an der Theke.','An der Theke verkauft sie fertige Ware. Das gehört zum Handel.')]},
+ {title:'Sektorenrunde',short:'Acht gemischte Fälle',qs:[
+ sector('Eine Gärtnerei erntet Erdbeeren.',0,'Die Früchte sind gewachsen.','Die Gärtnerei gewinnt Naturerzeugnisse.'),
+ sector('Eine Näherei fertigt aus Stoff Sporttaschen.',1,'Überlege, ob sich das Material verändert.','Aus dem Stoff wird ein neues Gut hergestellt.'),
+ sector('Ein Taxibetrieb fährt eine Familie zum Bahnhof.',2,'Die Familie bezahlt für eine Beförderung.','Die Fahrt ist eine Dienstleistung.'),
+ sector('Ein Sägewerk schneidet einen Stamm zu Brettern.',1,'Betrachte Stamm und Bretter.','Das Sägewerk verarbeitet Holz zu einem neuen Gut.'),
+ sector('Ein Marktstand verkauft fertige Bretter.',2,'Die Bretter sind bereits hergestellt.','Der Betrieb verkauft fertige Waren.'),
+ sector('Ein Bergbauunternehmen baut Kupfererz ab.',0,'Woher stammt das Erz?','Das Erz ist ein Rohstoff aus der Natur.'),
+ sector('Eine Bäckerei backt Brezeln für ihre Filialen.',1,'Beurteile das Backen als Tätigkeit.','Aus Zutaten werden Brezeln hergestellt.'),
+ sector('Eine Bank führt eine Überweisung aus.',2,'Betrachte die Leistung für den Kunden.','Eine Überweisung abzuwickeln ist eine Dienstleistung.')]},
+ {title:'Zusatz',short:'Drei Denkaufgaben',qs:[
+ match('Eine Kette verfolgen','Ordne die drei Stationen des Weihnachtsbaums den Sektoren zu.',[['Tannenbaum ernten',options[0]],['Stamm für den Verkauf zuschneiden',options[1]],['Tannenbaum am Stand verkaufen',options[2]]],'Denk an Gewinnen, Verarbeiten und Verkaufen.','Anbau und Ernte sind primär, das Bearbeiten ist sekundär, der Verkauf tertiär.'),
+ item('Ein Betrieb, zwei Tätigkeiten','Ein Hof erntet Erdbeeren und kocht daraus Konfitüre. Welche Einordnung passt?',['Beides ist primär.','Ernten ist primär, Konfitüre kochen ist sekundär.','Beides ist tertiär.'],1,'Ordne jede Tätigkeit einzeln zu.','Der Hof gewinnt zuerst ein Naturerzeugnis und verarbeitet es anschließend zu einem neuen Gut.'),
+ item('Zwei Personen im gleichen Laden','Eine Person backt Brot, die andere verkauft es. Welche Aussage trifft zu?',['Beide Tätigkeiten sind sekundär.','Das Backen ist primär und der Verkauf sekundär.','Das Backen ist sekundär und der Verkauf tertiär.'],2,'Beim Backen entsteht ein Gut. An der Theke wechselt fertige Ware den Besitzer.','Das Backen gehört zur Verarbeitung, der Verkauf zum Handel.')]},
+];
+const main=document.querySelector('main');
+const answers=areas.map(a=>a.qs.map(()=>({pick:[],correct:false,tried:false})));
+let place={view:'home',area:0,index:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const status=(i)=>answers[i].filter(a=>a.correct).length;
+const sum=()=>[0,1,2].reduce((n,i)=>n+status(i),0);
+function navigate(view,area=0,index=0){place={view,area,index};render();main.focus();}
+function questions(){const {area,index}=place;return [areas[area].qs[index],answers[area][index]];}
+function render(){
+ const {view,area,index}=place;
+ if(view==='home'){
+  main.innerHTML='<h1>Die drei Wirtschaftsbereiche</h1><p class="lead">Beginnt gemeinsam mit dem primären Sektor. Bearbeitet danach den sekundären und tertiären Sektor. Lest jeweils den kurzen Infotext und löst die vier Aufgaben.</p><div class="grid">'+areas.slice(0,3).map((s,i)=>'<article class="tile" style="--accent:'+colors[i]+'"><div class="symbol" aria-hidden="true">'+s.symbol+'</div><h2>'+s.title+'</h2><div>'+s.short+'</div><div class="count">'+status(i)+' von 4 Aufgaben gelöst</div><button class="primary" data-action="enter" data-area="'+i+'">'+(i===0?'Gemeinsam starten':'Bereich entdecken')+'</button></article>').join('')+'</div><section class="panel"><h2>Nach der Erarbeitung</h2><p>Wartet nach den drei Bereichen auf die gemeinsame Besprechung.</p><div class="actions"><button data-action="enter" data-area="3">Sektorenrunde · 8 Fälle</button><button data-action="enter" data-area="4">Zusatz · 3 Denkaufgaben</button></div></section><p class="meta">Ohne Anmeldung. Antworten werden nur während der geöffneten Spielrunde auf diesem Gerät gehalten.</p>';
+  return;
+ }
+ if(view==='results'){
+  main.innerHTML='<h1>Meine Ergebnisse</h1><div class="panel"><p><strong>'+sum()+' von 12 Aufgaben</strong> in den drei Sektoren gelöst.</p>'+areas.map((s,i)=>'<p>'+s.title+' · '+status(i)+' von '+s.qs.length+'</p>').join('')+'<button data-action="home" class="primary">Zur Übersicht</button></div>';return;
+ }
+ const a=areas[area],accent=colors[area]||'#152d45';
+ if(view==='intro'){
+  main.innerHTML='<p class="label" style="--accent:'+accent+'">'+a.title+' · '+a.short+'</p><h1>'+a.intro+'</h1><div class="panel"><p>'+a.text+'</p><button class="primary" data-action="first">Zu den vier Aufgaben</button></div>';return;
+ }
+ const [q,state]=questions();
+ const selectors=q.pairs?[...new Set(q.pairs.map(pair=>pair[1]))].sort((a,b)=>a.localeCompare(b,'de')):[];
+ main.innerHTML='<p class="label" style="--accent:'+accent+'">'+a.title+' · Aufgabe '+(index+1)+' von '+a.qs.length+'</p><h1>'+q.title+'</h1><section class="panel"><p>'+esc(q.text)+'</p>'+
+ (q.pairs?q.pairs.map(([key],i)=>'<label class="field"><span>'+esc(key)+'</span><select data-pair="'+i+'"'+(state.correct?' disabled':'')+'><option value="">Auswählen</option>'+selectors.map(v=>'<option'+(state.pick[i]===v?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>').join(''):
+ q.choices.map((c,i)=>'<button class="answer" data-action="pick" data-index="'+i+'" aria-pressed="'+state.pick.includes(i)+'"'+(state.correct?' disabled':'')+'>'+esc(c)+'</button>').join(''))+
+ '<div class="actions"><button class="primary" data-action="check"'+(state.correct?' disabled':'')+'>Antwort prüfen</button></div><div role="status">'+(state.tried?'<p class="feedback '+(state.correct?'correct':'')+'"><strong>'+(state.correct?'Richtig.':'Tipp')+'</strong> '+esc(state.correct?q.why:q.hint)+'</p>':'')+'</div><div class="actions"><button data-action="back">Zurück</button><button class="primary" data-action="next"'+(state.correct?'':' disabled')+'>'+(index+1<a.qs.length?'Nächste Aufgabe':'Runde abschließen')+'</button></div>'+(a.text?'<details><summary>Infotext noch einmal lesen</summary><p>'+a.text+'</p></details>':'')+'</section>';
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-pair]')){const [,s]=questions();s.pick[Number(e.target.dataset.pair)]=e.target.value;}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');
+ if(!b)return;
+ const {area,index}=place;
+ switch(b.dataset.action){
+  case 'home':navigate('home');break;
+  case 'results':navigate('results');break;
+  case 'enter':{const i=Number(b.dataset.area);navigate(i<3?'intro':'question',i);break;}
+  case 'first':navigate('question',area);break;
+  case 'pick':{const [q,s]=questions(),i=Number(b.dataset.index);
+    if(q.multi)s.pick=s.pick.includes(i)?s.pick.filter(n=>n!==i):[...s.pick,i];else s.pick=[i];
+    s.tried=false;render();main.querySelector('[data-index="'+i+'"]').focus();break;}
+  case 'check':{const [q,s]=questions();s.tried=true;
+    s.correct=q.pairs?q.pairs.every((pair,i)=>pair[1]===s.pick[i]):
+     q.multi?q.answer.length===s.pick.length&&q.answer.every(i=>s.pick.includes(i)):s.pick[0]===q.answer;
+    render();main.focus();break;}
+  case 'back':navigate(index?'question':area<3?'intro':'home',area,Math.max(0,index-1));break;
+  case 'next':navigate(index+1<areas[area].qs.length?'question':'home',area,index+1);break;
+ }
+});
+render();
+</script>
+</body></html>
