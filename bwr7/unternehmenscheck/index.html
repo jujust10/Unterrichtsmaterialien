@@ -26,8 +26,11 @@ button.secondary{background:white;color:var(--ink);border-color:var(--line)}butt
 .sub{margin-bottom:.45rem}.task{padding:1rem;border:1px solid var(--line);border-radius:8px;background:#fff}
 .task h2{margin:.35rem 0 .45rem}.stage{color:var(--muted);font-size:.92rem;font-weight:650}.reading{border:1px solid var(--line);background:white;border-radius:8px;margin:0 0 .85rem}
 summary{display:flex;align-items:center;gap:.65rem;padding:.5rem .85rem;font-weight:700;cursor:pointer}summary::before{content:"＋";font-weight:700}details[open]>summary::before{content:"−"}details .report{padding:.65rem .85rem}
-.report+.report{border-top:1px solid var(--line)}.report p{max-width:74ch}.report img{width:min(100%,365px);margin:.25rem 0 .7rem;border-radius:6px}
-.photo-link{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--accent);text-underline-offset:3px}.report figure{margin:.55rem 0 .75rem;max-width:540px}.report figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:0}.report figcaption{margin-top:.25rem;font-size:.82rem;color:var(--muted)}.report h3,.report h4{margin:.55rem 0 .25rem}.report h4{font-size:1rem}
+.report+.report{border-top:1px solid var(--line)}
+details .report,.reading .report{box-sizing:content-box;max-width:43rem;margin-inline:auto;padding:clamp(1rem,3.5vw,2rem)}
+.report p{max-width:none;text-align:left}.report .quiet,.report h3{text-align:center}
+.report figure{margin:.85rem auto 1.15rem;max-width:100%}.report figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:0}
+.report h3{margin:.55rem 0 .25rem}.report h4{margin:1rem 0 .25rem;font-size:1.04rem}
 .question-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.55rem;align-items:center;padding:.42rem 0;border-top:1px solid var(--line)}
 .question-row.bad select{border:2px solid var(--accent)}.question-row.good select{border:2px solid var(--ok)}
 .choice{display:flex;gap:.7rem;align-items:center;min-height:44px;padding:.3rem 0}.choice input{width:1.25rem;height:1.25rem;min-height:0;accent-color:var(--brand)}
@@ -56,51 +59,45 @@ const stations = [
       {
         "title": "Baur-Metalltechnik GmbH",
         "subtitle": "Schlosserei und Metallbau in der Gutenbergstraße",
-        "source": "https://www.stadt-bobingen.de/rathaus-service/aktuelles/wirtschaft-vor-ort-unternehmensbesuch-bei-baur-metalltechnik-gmbh",
-        "photo": "Stadt Bobingen · Foto vom Betriebsbesuch",
         "sections": [
           [
             "Aufträge nach Maß",
-            "Die Baur-Metalltechnik GmbH ist eine Schlosserei in Bobingen. Sie fertigt zum Beispiel Zäune, Geländer und andere Bauteile aus Metall und Glas. Für einen Auftrag kommt es darauf an, wo das Bauteil eingebaut wird und welche Maße es haben soll. Ein Geländer für eine Treppe braucht zum Beispiel eine andere Form als eine Begrenzung für eine Terrasse."
+            "Baur-Metalltechnik ist eine Schlosserei in Bobingen. Sie fertigt Zäune, Geländer und andere Bauteile aus Metall und Glas. Ein Geländer für eine Treppe wird zum Beispiel nach den Maßen des Kunden angefertigt. Form und Größe können sich mit jedem Auftrag ändern."
           ],
           [
             "Arbeit in der Werkstatt",
-            "Stellt euch einen Auftrag für ein Geländer vor. Fachkräfte messen den Einbauort aus und planen das Geländer. In der Werkstatt schneiden und bearbeiten sie die Metallteile passend zum Auftrag. Werkzeuge und Maschinen helfen dabei. Vor dem Einbau prüfen sie, ob die Teile zusammenpassen. So entsteht ein Bauteil für einen bestimmten Kunden."
+            "Die Metallbauer messen den Einbauort aus, planen das Geländer und bearbeiten die Teile in der Werkstatt. Die Fachkräfte richten die Arbeit nach dem einzelnen Auftrag aus und prüfen, ob die Teile zusammenpassen. Die Maschinen unterstützen sie bei der handwerklichen Arbeit."
           ],
           [
-            "Team und Ausbildung",
-            "Die Stadt Bobingen beschrieb den Betrieb bei einem Besuch im Jahr 2026 als Team mit zehn Mitarbeitenden. Das Unternehmen bildet Metallbauer aus. In einem Handwerksbetrieb sind ausgebildete Fachkräfte wichtig, weil sie Werkzeuge und Maschinen passend zum Auftrag einsetzen und die Qualität ihrer Arbeit prüfen."
+            "So ist ein Handwerksbetrieb oft organisiert",
+            "Handwerksunternehmen sind meist klein oder mittelgroß und haben eher wenige Beschäftigte. Häufig leitet eine Meisterin oder ein Meister den Betrieb. Die Arbeit übernehmen überwiegend ausgebildete Fachkräfte. Baur ist ein Beispiel für eine kleinere Schlosserei, die Metallbauer ausbildet. Mit den selbst hergestellten Bauteilen gehört sie zu den Fertigungsunternehmen."
           ]
         ],
         "banner": {
           "file": "metall.jpg",
-          "caption": "Beispielaufnahme Metallbearbeitung · Kateryna Babaieva / Pexels",
-          "link": "https://www.pexels.com/photo/man-using-a-electric-welding-3678226/"
+          "alt": "Schweißarbeiten in einer Metallwerkstatt"
         }
       },
       {
         "title": "KUKA · Roboterfertigung in Augsburg",
         "subtitle": "Industrieroboter aus der Zugspitzstraße",
-        "source": "https://www.kuka.com/de-de/unternehmen/iimagazine/2023/11/erlebe-den-german-engineering-spirit",
-        "photo": "KUKA · Originalfotos der Augsburger Fertigung",
         "sections": [
           [
-            "Was wird hier hergestellt?",
-            "KUKA baut in Augsburg Industrieroboter. Solche Roboter können in anderen Fabriken schwere Teile heben, Bauteile bewegen oder beim Zusammenbauen helfen. Je nach Aufgabe gibt es verschiedene Modelle: kleine, wendige Roboter und große Roboter für schwere Lasten."
+            "Roboter aus Augsburg",
+            "KUKA baut in Augsburg Industrieroboter. In der Montagehalle bringen Transportzüge die Teile zu den Arbeitsstationen. Der große Roboter KR TITAN bewegt schwere Teile für die Montage. Die Beschäftigten übernehmen weitere Schritte und prüfen später, ob der neue Roboter funktioniert."
           ],
           [
-            "Roboter helfen beim Roboterbau",
-            "Die Roboter entstehen in einer Montagehalle. Kleine Transportzüge bringen die benötigten Teile zu den Arbeitsstationen. Bei der Hauptmontage hilft der große Roboter KR TITAN. Er bewegt schwere Bauteile und bringt sie so in Position, dass daran weitergearbeitet werden kann. Beschäftigte übernehmen weitere Schritte. Sie montieren Teile, nehmen den neuen Roboter in Betrieb und prüfen seine Funktion."
+            "Arbeit in einem Industriebetrieb",
+            "An den Stationen wiederholen sich die Arbeitsschritte. Viele davon übernehmen automatisierte Maschinen und Roboter. Industriebetriebe haben meist viele Beschäftigte und teilen die Leitungsaufgaben oft auf mehrere Personen auf. Neben Fachkräften können an- und ungelernte Beschäftigte einfachere Arbeiten übernehmen. Damit Anlagen länger laufen können, wird in Industriebetrieben häufig in Schichten gearbeitet."
           ],
           [
-            "Wie ist die Arbeit organisiert?",
-            "An den Stationen wiederholen sich die Arbeitsschritte. Dafür müssen die benötigten Teile zur richtigen Zeit bereitstehen. Fertigung und Qualitätsprüfung sind aufeinander abgestimmt. KUKA produziert auch in anderen Ländern. Vergleicht diese Arbeitsweise mit der Arbeit in der Schlosserei, die ein Geländer nach Kundenmaß fertigt."
+            "Herstellung im größeren Maßstab",
+            "Große Industrieunternehmen können Werke in mehreren Ländern haben. KUKA fertigt zum Beispiel auch außerhalb Deutschlands. Mit der Herstellung eigener Roboter ist KUKA ein Fertigungsunternehmen, genauer ein Industrieunternehmen. Vergleicht seine Arbeitsweise mit der Herstellung eines einzelnen Geländers nach Maß."
           ]
         ],
         "banner": {
           "file": "kuka.jpg",
-          "caption": "KUKA-Roboter im Einsatz · KUKA Roboter GmbH, Bachmann / Wikimedia Commons (gemeinfrei)",
-          "link": "https://commons.wikimedia.org/wiki/File:Automation_of_foundry_with_robot.jpg"
+          "alt": "Ein orangefarbener KUKA-Industrieroboter im Einsatz"
         }
       }
     ],
@@ -230,26 +227,23 @@ const stations = [
       {
         "title": "Radwelt Reim GmbH",
         "subtitle": "Fahrradverkauf in der Königsbrunner Straße",
-        "source": "https://www.radweltreim.de/unser-laden/",
-        "photo": "Radwelt Reim · Fotogalerie des Verkaufsraums",
         "sections": [
           [
-            "Woher kommen die Räder?",
-            "Radwelt Reim verkauft in Bobingen Fahrräder und E-Bikes verschiedener Marken. Die Hersteller bauen die Räder. Der Fahrradhandel nimmt die fertigen Räder ins Sortiment auf und bietet sie im Laden an. Dort kann man verschiedene Modelle vergleichen und Probefahrten machen."
+            "Vom Hersteller in den Laden",
+            "Ein Fahrradhersteller baut ein Fahrrad. Radwelt Reim kauft das fertige Rad ein, nimmt es in sein Sortiment auf und verkauft es im Laden weiter. Dort können die Kunden verschiedene Modelle vergleichen und ausprobieren."
           ],
           [
-            "Wer kann hier einkaufen?",
-            "Stellt euch vor, eine Familie kommt in den Laden und sucht ein Rad für den Schulweg. Sie kauft für ihren privaten Haushalt. Auch Unternehmen können das Angebot der Radwelt nutzen. Der Betrieb informiert Firmen beispielsweise darüber, wie sie für Beschäftigte Diensträder über Leasing anbieten können."
+            "Wer kauft hier ein?",
+            "Eine Familie, die ein Fahrrad für den Schulweg kauft, gehört zu den privaten Haushalten. Auch andere Unternehmen können das Angebot nutzen. Radwelt Reim berät zum Beispiel Betriebe, die ihren Beschäftigten Diensträder anbieten möchten."
           ],
           [
-            "Verkauf und Herstellung",
-            "Beim Verkauf verdient der Laden Geld damit, eingekaufte Fahrräder an seine Kunden weiterzugeben. Die Radwelt bietet daneben auch Werkstattleistungen an. Für diese Station betrachten wir den Verkauf. Zum Vergleich: Unser Modellunternehmen Snack Attack stellt die Snackautomaten, die es verkauft, selbst her."
+            "Verkauf oder Herstellung?",
+            "Wer fertige Waren einkauft und weiterverkauft, betreibt Handel. Der Fahrradverkauf bei Radwelt Reim gehört daher zur Untergruppe Handelsunternehmen. Handel zählt in unserer Einteilung zur Obergruppe Dienstleistungsunternehmen. Eine Fahrradreparatur ist eine sonstige Dienstleistung. Snack Attack stellt seine Automaten selbst her. Der Verkauf dieser eigenen Produkte gehört zum Geschäft eines Fertigungsunternehmens."
           ]
         ],
         "banner": {
           "file": "handel.jpg",
-          "caption": "Beispielaufnahme Fahrradhandel · Alexander Dummer / Pexels",
-          "link": "https://www.pexels.com/photo/bicycle-hanged-and-piled-on-bicycle-shop-132695/"
+          "alt": "Fahrräder im Verkaufsraum"
         }
       }
     ],
@@ -358,25 +352,22 @@ const stations = [
       {
         "title": "ASK-TOOLS · Autoschlüsselservice",
         "subtitle": "Autoschlüsselreparatur in Bobingen",
-        "source": "https://ask-tools.de/",
-        "photo": "ASK-TOOLS · Unternehmensseite",
         "banner": {
           "file": "autoschluessel.jpg",
-          "caption": "Beispielaufnahme Autoschlüssel · Shadow Photography / Pexels",
-          "link": "https://www.pexels.com/photo/close-up-of-a-car-key-remote-on-a-surface-39901069/"
+          "alt": "Fernbedienung eines Autoschlüssels"
         },
         "sections": [
           [
-            "Der Autoschlüssel funktioniert nicht",
-            "ASK-TOOLS ist auf Autoschlüssel spezialisiert und hat seinen Sitz in Bobingen. Stellt euch diesen Auftrag vor: Die Taste am Autoschlüssel funktioniert nicht mehr. Der Schlüssel ist noch da, aber seine Fernbedienung reagiert nicht zuverlässig. Die Kundin gibt den vorhandenen Schlüssel zur Reparatur ab."
+            "Ein defekter Autoschlüssel",
+            "ASK-TOOLS ist auf Autoschlüssel spezialisiert und hat seinen Sitz in Bobingen. In unserem Fall reagiert die Taste einer Autoschlüsselfernbedienung nicht mehr. Die Kundin gibt den vorhandenen Schlüssel ab. Eine Fachkraft prüft ihn, behebt den Defekt und testet, ob die Fernbedienung wieder funktioniert."
           ],
           [
             "Wofür bezahlt die Kundin?",
-            "Die Fachkraft prüft den Schlüssel, behebt den Defekt und kontrolliert, ob die Fernbedienung wieder funktioniert. Die Kundin erhält ihren reparierten Schlüssel zurück. Sie zahlt für die Arbeit am vorhandenen Schlüssel. Der Betrieb bietet auch Ersatzschlüssel an. In dieser Station geht es um den Reparaturauftrag."
+            "Die Kundin erhält ihren eigenen Schlüssel zurück und bezahlt für die Reparatur. Bei diesem Auftrag steht die Arbeit für die Kundin im Mittelpunkt. Das ist eine Leistung für Kunden. Die Untergruppe heißt sonstige Dienstleistungsunternehmen und gehört zur Obergruppe Dienstleistungsunternehmen."
           ],
           [
             "Weitere Arten von Service",
-            "Beratung hilft bei einer Entscheidung. Eine Versicherung schützt im vereinbarten Umfang vor den finanziellen Folgen eines Schadens. Eine Reparatur behebt einen Defekt. Betreuung begleitet und unterstützt Menschen. Pflege umfasst etwa Hilfe bei der Körperpflege. Wartung soll durch regelmäßige Kontrollen die Funktion eines Geräts erhalten."
+            "Beratung hilft bei einer Entscheidung. Eine Versicherung schützt im vereinbarten Umfang vor finanziellen Folgen eines Schadens. Eine Reparatur behebt einen Defekt. Betreuung begleitet und unterstützt Menschen. Pflege hilft zum Beispiel bei der Körperpflege. Wartung erhält durch regelmäßige Kontrollen die Funktion eines Geräts. Bei diesen Tätigkeiten steht der Service für die Kunden im Mittelpunkt."
           ]
         ]
       }
@@ -516,8 +507,8 @@ const heading = s => '<div class="topline back"><span class="stage">Station ' +
 function reports(s) {
   return s.cards.map(card => '<article class="report"><p class="quiet compact">' +
     escape(card.subtitle) + '</p><h3>' + escape(card.title) + '</h3>' +
-    (card.banner ? '<figure><img src="data:image/jpeg;base64,' + stationPhotos[card.banner.file] + '" alt="' + escape(card.banner.caption.split(' · ')[0]) + '"><figcaption><a href="' + escape(card.banner.link) + '" target="_blank" rel="noopener noreferrer">' + escape(card.banner.caption) + '</a></figcaption></figure>' : '') +
-    '<a class="photo-link" href="' + escape(card.source) + '" target="_blank" rel="noopener noreferrer">' + escape(card.photo) + '</a>' +
+    '<figure><img src="data:image/jpeg;base64,' + stationPhotos[card.banner.file] +
+    '" alt="' + escape(card.banner.alt) + '"></figure>' +
     card.sections.map(([title,body]) => '<h4>' + escape(title) + '</h4><p>' + escape(body) + '</p>').join('') +
     '</article>').join('');
 }
