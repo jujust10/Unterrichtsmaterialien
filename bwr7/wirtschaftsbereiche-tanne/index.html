@@ -64,7 +64,7 @@ function render(){
  if(view==='summary'){
   const a=areas[area],labels=['Bezeichnung','Haupttätigkeit','Branchen','Beispiel'];
   const nextArea=area<2?'<button class="primary" data-action="next-sector">Zum nächsten Sektor</button>':'';
-  main.innerHTML='<p class="label" style="--accent:'+colors[area]+'">'+a.title+'</p><h1>Zusammenfassung für die Tabelle</h1><p>Übertragt die vier Einträge in die Spalte zum '+a.title.replace(' Sektor','en Sektor')+'.</p><div class="panel"><dl class="copy-list">'+tableNotes[area].map((value,i)=>'<dt>'+labels[i]+'</dt><dd>'+esc(value)+'</dd>').join('')+'</dl></div><div class="actions"><button data-action="home">Zur Übersicht</button>'+nextArea+'</div>';
+  main.innerHTML='<p class="label" style="--accent:'+colors[area]+'">'+a.title+'</p><h1>Zusammenfassung für die Tabelle</h1><p>Übertragt die vier Einträge in die passende Spalte eurer Tabelle.</p><div class="panel"><dl class="copy-list">'+tableNotes[area].map((value,i)=>'<dt>'+labels[i]+'</dt><dd>'+esc(value)+'</dd>').join('')+'</dl></div><div class="actions"><button data-action="home">Zur Übersicht</button>'+nextArea+'</div>';
   return;
  }
  if(view==='results'){
